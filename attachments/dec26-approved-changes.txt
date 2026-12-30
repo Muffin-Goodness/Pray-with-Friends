@@ -1,0 +1,90 @@
+PrayerX project only (https://prayerx.grok.me). Byron approved all six changes below on December 26, 2026. Build all six in ONE change on top of the current build, then deploy once. Byron has already approved the mockups, so do not stop to ask for another approval.
+
+ATTACHMENTS
+1. dove-3d-restyle-proposed.png — the exact transparent dove image to install in the app.
+2. 01-nighttime-selected-gold-mockup.png — reference for change 1.
+3. 01-leader-group-page.png, 02-edit-group.png, 03-members.png — references for change 3.
+4. 02-after-dark-profile-gold-line.png — reference for change 4.
+Only attachment 1 is an app asset. The other images are visual references: do not put them, their mockup labels, captions, phone frames, or status bars into the app. The reference mockups still show the old app name and, in one church screen, the old "0 members" count; use the new name and corrected count from this request.
+
+1. NIGHTTIME BOTTOM BAR: ONLY THE SELECTED BUTTON IS GOLD
+The phone bottom bar (.mobile-bottom-nav) has three buttons: Groups (left, people icon, /communities), Home (center, church icon, /), and Daily (right, praying hands icon, /daily).
+- In Nighttime view only, the button for the current page gets a gold #F6CC46 circle with a 1px #D9A92A border and a dark #111622 icon.
+- Groups is selected on /communities and its subpages. Daily is selected on /daily and its subpages. Home is selected only on /.
+- When Home is not selected, Home goes back to a plain light icon #CBD6E8 with no circle and no border, matching the other unselected buttons.
+- At most one bottom button is gold. On pages that are none of the three (Notifications, a profile, Explore), no bottom button is gold.
+- Current cause: [data-theme=dark] .mobile-bottom-nav .mobile-nav-side .bg-white sets the selected Groups or Daily circle to background #2B4063 with icon #F7FBFF. [data-theme=dark] .mobile-bottom-nav .mobile-nav-home>span makes Home gold on every page.
+- The buttons do not currently have an "active" class. The selected button has aria-current="page", and its inner span has bg-white. Use aria-current="page", for example:
+  [data-theme=dark] .mobile-bottom-nav .mobile-nav-side[aria-current="page"] > span,
+  [data-theme=dark] .mobile-bottom-nav .mobile-nav-home[aria-current="page"] > span
+  { background-color:#F6CC46; border:1px solid #D9A92A; color:#111622; box-sizing:border-box; }
+  [data-theme=dark] .mobile-bottom-nav .mobile-nav-home:not([aria-current="page"]) > span
+  { background-color:transparent; border:0; color:#CBD6E8; }
+  Replace or override the old rules so they cannot win.
+- Keep the Nighttime bottom bar #1B2B44 with its #2B4063 top border. Keep the icons, sizes, red notification dot on Home, the small dove badge on Daily, navigation, and layout.
+- Light view bottom bar stays exactly as it is: selected button is a white circle with a sky-blue icon.
+
+2. UNLOCK BYRON'S PROFILE PHOTO
+Byron explicitly approved changing his own profile photo. This overrides every earlier instruction that his photo must never change.
+- Byron is user id u_jordan, handle byrontalley. The shared Avatar component currently always shows /avatars/byrontalley.jpg for him and ignores his saved photoUrl.
+- In the shared Avatar component, show Byron's saved photoUrl whenever it is set, including a cropped data: URL. Use /avatars/byrontalley.jpg only as the default when he has no saved photo or it is empty.
+- The persisted-state migration (storage key "upperroom-v4", currently version 73) resets his photo with: photoUrl: e.id === "u_jordan" ? "/avatars/byrontalley.jpg" : ... Change this and any other startup, hydration, or migration code so it keeps Byron's chosen photo. If he already saved a chosen photo that is still stored, display it.
+- Keep /avatars/byrontalley.jpg as the default on a fresh install and until he chooses a new photo. If he taps Remove in Edit profile and saves, return to that default.
+- Keep the existing Change photo picker, Crop photo dialog (drag, pinch or scroll to zoom, Cancel/Save), and Edit profile Save. The chosen photo must appear immediately after saving everywhere his avatar appears: profile header, Edit profile preview, feed, comments, notifications, headers, sidebars, and member lists.
+- Preserve his chosen photo across reloads, closing and reopening the app, and all future builds and deployments. If saving fails because storage is full, tell the user and keep the previous photo.
+- Keep existing photo privacy settings. Byron's photo currently shows on public prayers; keep that behavior with whichever photo he has chosen.
+- Brandon Biggs and his photo /brandon-biggs.jpg stay as they are.
+
+3. LEADER CONTROLS FOR COMMUNITY GROUPS AND CHURCHES
+Build this according to the three attached leader-control mockups. Community groups and churches use the same group page (/communities/$id); give both the same controls.
+- Leadership: store a leaderId on each group and church. The person who creates a group or church (createGroup) becomes its leader, including future creations. Byron Talley (u_jordan) is the leader of all existing built-in groups: c_mens (Men’s group), c_life (Life Group), c_family (Family), c_night (Night Watch), c_healing (Healing Room), c_campus (Campus), c_household (Our household), and the church Outpost Chapel (id church). For groups that users already created, make the recorded creator the leader; if no creator was recorded, make Byron the leader. Initialize leadership for existing saved data without resetting anything, and never overwrite leadership that is already saved.
+- Only that group's leader sees the controls. On the group or church page, put a gold "Edit group" button with a pencil icon directly below "Copy invite link": gold #F6CC46, 1px #D9A92A border, dark text, rounded pill. Everyone else sees the page as it is today. Enforce the same leader check in every action that changes a name, image, or membership, not only by hiding buttons. A leader of one group cannot edit another group.
+- Edit group screen: back arrow, title "Edit group", and a blue Save button at the top right. Show the current group card preview, a gold "Change image" button with the text "This is the picture on the group’s card on the Communities page.", a "Group name" field with a 40-character limit and counter, a Members row showing the member count and "Add or remove people", and Cancel. Save trims the name and rejects an empty or whitespace-only name. Cancel or back discards unsaved name and image changes.
+- Change image: pick an image from the device and open "Crop group image" ("Drag to move. Pinch or scroll to zoom."), reusing the profile crop behavior with a rounded 5:4 crop matching the Communities card. Saving the crop shows it in the edit screen; the edit screen's Save commits it. Store a compressed, persistent image, not a temporary blob URL. If storage fails, show an error and keep the previous image.
+- Crop dialog position: in the attached mockup the bottom of the crop dialog is hidden behind the bottom bar. Fix that. Render the crop dialog above the bottom bar (z-index 30) and the floating dove (z-index 40), for example as a portal on document.body with a higher z-index. Keep the whole dialog, especially Cancel and Save, fully visible and tappable above the bottom bar and the iPhone safe area, including on smaller phones: limit its height, shrink the crop preview as needed, and allow the dialog to scroll. Apply the same visibility fix to the existing profile photo crop dialog.
+- Members: open the members screen from the member count on the group page or from Members on the Edit group screen. Title: "<group name> members". Show the count and an "Add people" button for the leader. Mark the leader with a gold "Leader" badge; the leader cannot remove themselves. Other members have a red outlined "Remove" button. Remove asks for confirmation: "Remove <full name>?" and "<first name> will no longer be in <group name> and won’t see its prayers. Prayers <first name> already posted stay in the group." with Cancel and a red #E5484D Remove button.
+- Add people screen: title "Add people", a "Search people" field, and the text "People you add join <group name> right away and can see and post its prayers." List existing visible people who are not already members, with an Add button. Tapping Add adds the person immediately and changes the button to a gold "Added" state. Done returns to the members list. Prevent duplicate members.
+- Membership must actually control access. Currently the member list reads a fixed seed membership map, plus the current user if the group is in joinedCommunities. Create persisted membership data initialized from the existing members, and keep Join and Leave working and in sync with it. Added people can immediately see and post that group's prayers. Removed people lose access to that group's private prayers in the group page, feeds, search, notifications, and comments, and cannot post there. Removing someone only removes that membership: do not delete their account, their prayers, or their other memberships. A removed person must not reappear because of the old seed data. Keep the private family circle private.
+- Outpost Chapel: the church page and Communities card currently build a hardcoded church object, and the church membership is stored separately. Initialize its members from the actual church membership (ch_outpost). With the default data these are 5 people: Byron Talley (u_jordan), Sarah Talley (u_sarah), Caleb Talley (u_caleb_t), Marcus Reed (u_marcus), and Grace Kim (u_gracekim). Do not hardcode 5; compute the count from the actual unique members, and use the same list for the church page, its members screen, and every other place that shows this count. Adding or removing church members must grant or revoke access to that church's prayers. Do not remove anyone from a different church when adding them here, and keep existing church prayers visible to the remaining members.
+- Store Outpost Chapel's edited name, image, leader, and members in persisted state as well, since it is currently hardcoded. Read that saved data everywhere the church appears.
+- Renaming or changing an image updates everywhere that group or church is shown: its page header, Communities cards, search, feeds, existing prayer labels, group pickers, notifications, and profile church labels. Communities cards currently use shortened labels for some built-in groups (Men’s, Life, Family, Outpost) and fixed initials and images. Keep those defaults until the leader edits them; after a rename, show the new name and its initial (truncate with an ellipsis if needed); after an image change, show the new image.
+- Keep stable group IDs, routes, and invite links when renaming. Identify groups by ID rather than by display name, so renaming does not change a group's type, privacy, or prayers. Do not rewrite the text of prayers or bios that people wrote.
+- Persist leaders, names, images, and membership changes in the existing persisted store, including its saved-fields list (partialize). The current migration resets joinedCommunities to the initial list; preserve saved memberships and leader edits across this and future migrations. Apply the new screens in both Light and Nighttime views using the existing palette.
+
+4. NIGHTTIME PROFILE TAB LINE: GOLD
+- In Nighttime view only, change the short rounded line under the selected profile tab from light blue #4FA3D9 to gold #F6CC46.
+- This is the indicator with classes "absolute bottom-0 left-1/2 h-1 w-16 -translate-x-1/2 rounded-full bg-primary" in the profile tab component. Apply it to Prayers / Prayed and to the Following / Followers list opened from a profile.
+- Change only the color. Keep its size, shape, and position. Do not use the dark border color #232C40.
+- Leave the light blue profile cover banner, "Add update" links, comment buttons, and other tabs as they are. Light view keeps the sky blue line.
+
+5. RESTYLE THE 3D DOVE
+- Save the attached dove-3d-restyle-proposed.png exactly as provided to public/dove-3d-restyle-proposed.png. It is a 2634×2634 transparent PNG. Use this exact image; do not redraw, regenerate, recolor, crop, flatten, or add a background to it.
+- Use it everywhere the current 3D dove /dove-3d-open.png is used: the animated personal dove (.dove-live-img), the wing overlay (.dove-live-wing background), the pull-to-refresh dove (.dove-refresh), and the image preload in the page head. Use the new filename everywhere so cached copies of the old dove do not remain.
+- Display it with object-fit: contain in the same containers, keeping its natural proportions. Use the same image in Light and Nighttime views. Keep the existing ground shadow and drop shadow.
+- Remove the old blink completely, because the new dove's eye is closed: remove the .dove-live-lid element and its dove-blink animation. The eye must stay closed.
+- Adapt the wing animation to the new wing. The current .dove-live-wing uses clip-path: polygon(0% 40%, 46% 44%, 40% 92%, 0% 96%) and transform-origin 32% 62%, which also cuts through the tail. The new wing is roughly between 26% and 49% of the image width and 43% and 71% of its height. Use a clip path that follows only that wing, including its outline, for example:
+  polygon(40.7% 44.8%, 34.2% 43.0%, 28.0% 45.6%, 26.0% 52.4%, 26.8% 56.0%, 28.0% 60.0%, 30.3% 65.5%, 35.5% 69.6%, 42.4% 70.7%, 47.5% 67.5%, 48.6% 64.9%, 47.5% 55.5%, 44.8% 49.8%)
+  Set transform-origin near the upper right of the wing, about 42% 47%. Keep the existing gentle wing flutter timing (dove-wing-soft, 8.5 seconds), reducing the rotation slightly if needed so there are no visible seams or doubled outlines. The tail, body, face, beak, and olive branch must stay aligned with the base image.
+- Keep the existing breathing animation, wing flutter, celebration bounce and sparks, pull-to-refresh flutter, taps, personalized notes, and reduced-motion behavior. Do not add any new movement in this change.
+- Leave the separate gold dove and other dove images unchanged.
+
+6. RENAME THE APP TO "Pray with Friends"
+- Change every user-facing app name from "PrayerX" to exactly "Pray with Friends", with a lowercase w in "with".
+- Include the desktop sidebar and mobile headers, the "PrayerX home" accessibility label, footer and copyright, browser page title, og:title and other social metadata, apple-mobile-web-app-title, "Search PrayerX", Settings, tutorial text and accessibility labels, empty and error pages, the web offline page, browser and local notification titles (including "Keep your PrayerX streak alive"), share titles and text, and the text drawn on generated share images.
+- The current web manifest is /__grok/manifest.webmanifest and its name and short_name are "Grok App". Make the manifest the page actually links to use "Pray with Friends" for both name and short_name. If /__grok/manifest.webmanifest cannot be edited, create public/manifest.webmanifest with the same existing settings and icons, change only those two names, and point the page's manifest link to /manifest.webmanifest.
+- Let the longer name fit in the existing headers and sidebar without overlapping other buttons or causing horizontal scrolling. Keep the existing fonts and colors.
+- If local notifications are already scheduled with the old name, update their titles through the existing notification scheduling logic, without duplicating notifications or changing when they fire.
+- Keep technical identifiers unchanged: the domain prayerx.grok.me and all links to it, the bundle ID com.arroyograndecitizen.prayerx, all localStorage and sessionStorage keys (including upperroom-v4, prayerx-theme, prayerx_tutorial_done, and other prayerx-* keys), event names, routes, and asset paths. Do not rewrite user-written prayers or comments.
+
+PRESERVE
+- Never modify, overwrite, or delete Upper Room (upperroom.grok.me), the repo Muffin-Goodness/Prayer-App, or Prayer Works (prayerworks.grok.me). Work only in this project.
+- Brandon Biggs stays visible under the name Brandon Biggs, with his photo /brandon-biggs.jpg and his prayers.
+- Byron Talley stays at Outpost Chapel, and his streak stays 0.
+- Keep all existing data: users, profiles, prayers, comments, groups, memberships, follows, badges, and settings. Do not clear or reset storage.
+- Keep Light view as it is, except for the approved leader controls, profile photo behavior, dove restyle, and app rename.
+- Keep the iOS notification crash fix: Capacitor calls such as LocalNotifications.addListener("localNotificationActionPerformed", ...) must still use Promise.resolve(result).catch(() => {}) inside try/catch, and native-plugin startup must remain guarded.
+- Implement only these six changes. Do not change accounts or sign-up, splash screens or splash duration, the prayer composer's church picker, overall responsive layout, or notification and popup doves.
+- Colors: gold #F6CC46 with #D9A92A borders, white #FAFAF8, sky blue #4FA3D9, urgent red #E5484D.
+
+DEPLOY
+Run the type check and build, and fix any errors caused by these changes. Then deploy the current build yourself to the existing site https://prayerx.grok.me, once. Do not unpublish, and do not create a new site or domain. When it is live, reply with the new JavaScript and CSS bundle file names and the deployed dove image path so I can verify them.

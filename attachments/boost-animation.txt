@@ -1,0 +1,8 @@
+In the PrayerX project only: add a big celebration animation when someone taps the Boost button (the dove-with-gold-rays icon) to boost a prayer (only when turning boost ON, not when un-boosting).
+Sequence, about 3 to 4 seconds total, in a full-screen overlay that does not block the page afterwards:
+1. The small dove icon on the button lifts off and transforms into a 3D-looking dove (use the existing PrayerX dove; give it depth with CSS 3D transforms / perspective, shading and a soft shadow, or a lightweight 3D render if one already exists in the app).
+2. The dove does a full 360-degree spin.
+3. It shoots straight upward, does a little bounce/jump at the top, then flies around the page in a swooping loop path across the screen.
+4. The whole time it moves, it leaves a trail behind it of small gold stars, gold sparkles and glitter particles that twinkle and fade.
+5. It finishes with a big explosion: a burst of gold stars, glitter and confetti filling the screen, then everything fades out and the dove settles back as the boosted (gold) icon on the button.
+Keep it smooth on phones (requestAnimationFrame / CSS transforms, canvas for particles, no heavy libraries), respect prefers-reduced-motion with a short simple sparkle instead, and let a tap anywhere skip it. Change nothing else. Do not modify any other project. Describe what was built and list the files changed.

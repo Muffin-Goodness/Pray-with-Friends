@@ -1,0 +1,7 @@
+PrayerX ONLY (never Upper Room / Prayer-App). Two fixes. Keep everything else, full-width layout, all styles.
+
+1) The bottom-bar praying-hands icon regressed to a pointed tent shape. It must use the EXACT same folded-hands SVG path (same component/path data) as the prayer-card hands (the one used in the previous build, index-9p3yqUDj), rendered stroke-only: white stroke ~2px (same as other bottom icons), fill none on every path, so the blue bar shows through inside. Keep the small dove badge on the corner while daily prayers are unfinished. Card hands behavior unchanged (colored only during the 5-minute cooldown).
+
+2) The floating dove button covers the Joined/Join buttons on Communities and card text on Explore. On phones shrink it slightly (about 56px) and make sure every scroll container/page has enough bottom padding (dove height + bottom bar height + 16px + safe-area) so nothing is stuck under it at the end of any list. Optionally make the dove slightly translucent while scrolling and opaque when idle. Content must stay full width with symmetric padding, no horizontal overflow.
+
+Bump cache/seed version. Typecheck.

@@ -1,0 +1,3 @@
+PrayerX ONLY (never Upper Room / Prayer-App). Small change, keep everything else.
+
+Make the bottom-bar praying-hands icon (the Daily/prayer tab) match the praying hands on the prayer cards exactly: reuse the same shape/path/component the prayer-card hands use, scaled to the bottom bar icon size. Keep it a WHITE OUTLINE (not colored, not filled), with the same stroke weight and size as the other bottom-bar icons (search, chapel, groups). Hands are colored only during the 5-minute cooldown (unchanged). Keep the small dove badge on its corner while daily prayers are unfinished. Nothing may overflow phone width. Bump cache/seed version. Typecheck.

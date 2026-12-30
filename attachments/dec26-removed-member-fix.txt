@@ -1,0 +1,9 @@
+Pray with Friends project only (https://prayerx.grok.me). Please fix one bug in the leader controls you just deployed.
+
+Bug: If a leader removes someone from a community group, that person can still read the group's private prayers when Byron Talley is a member of that group. Example: remove Hannah Park (u_hannah) from Life Group (c_life), then view /communities/c_life as Hannah. She can still see the group's prayers because access also uses Byron's shared joinedCommunities list. Removing someone from Outpost Chapel correctly blocks access.
+
+Fix: Determine access to private group prayers, comments, feeds, search, notifications, and posting based on the actual current viewer's own membership. One person's joinedCommunities must not grant access to another person. A removed member must lose access immediately and after reloading. Keep access for current members, and restore access if a leader adds the person back. Keep Join and Leave working.
+
+Preserve all existing data and the six changes just deployed, including Byron's ability to choose his own profile photo, Brandon Biggs visible under his name, Byron's streak of 0, and the iOS notification crash fix. Do not touch Upper Room, Muffin-Goodness/Prayer-App, or Prayer Works. Change nothing else.
+
+Build and deploy the current build yourself to https://prayerx.grok.me. Do not unpublish.

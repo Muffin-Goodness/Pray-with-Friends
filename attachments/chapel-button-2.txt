@@ -1,0 +1,5 @@
+In the PrayerX project only: update the Chapel button on the home screen / bottom navigation (the chapel icon/button next to the Home button). 
+1. Make the Chapel button wider so it is exactly the same width as the Home button.
+2. Give it the same look and style as the Home button (same shape, stroke weight, color, size, padding, label style, active/inactive states).
+3. Add a small cross on top of the chapel (a simple cross rising from the top/peak of the chapel shape), drawn in the same line style.
+Keep the Chapel unread dot and everything else unchanged. Apply on phone and desktop sidebar wherever the Chapel button appears. Do not modify any other project. List the files changed.

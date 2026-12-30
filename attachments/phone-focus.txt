@@ -1,0 +1,7 @@
+In the PrayerX project only: restructure the PHONE (mobile, narrow-screen) layout so it focuses on community and family: who my family, friends and groups need prayer for. Desktop/wide layout stays exactly as it is now (search bar, Public prayers, Top prayers, Top answered all visible).
+On phone:
+1. Hide the Public prayers, Top prayers and Top answered sections by default (currently on the Explore/search tab and anywhere else they appear on phone).
+2. Put a search bar at the top of the phone Home (groups / My People) page, just under the header and above the group chips, so people can search people, groups and prayers right from Home. Results open the same as the current search.
+3. Add a small, low-key "Discover public prayers" button (e.g. at the bottom of Home, or a subtle link next to the search bar) that reveals Public prayers, Top prayers and Top answered when tapped, with a way to hide them again. Remember the user's choice.
+4. The bottom-bar search/Explore icon: since search now lives on Home, either remove it from the phone bottom bar or make it jump to the Home search bar; keep the bar balanced with the remaining icons (Chapel, praying hands, people).
+Change nothing else. Do not modify any other project. Describe what changed on phone and list the files changed.

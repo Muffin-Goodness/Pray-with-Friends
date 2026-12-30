@@ -1,0 +1,23 @@
+In the PrayerX project only, add the attached images as profile photos for these seed accounts: put each file at public/avatars/<filename>, set that user's photoUrl to /avatars/<filename>, show it everywhere the avatar appears (profile header, prayer cards, comments, search, following lists, sidebar), update saved-data migration so existing local copies pick up the photos, bump the service-worker cache, change nothing else, do not modify any other project, then list every file changed.
+
+These are invented portraits for the temporary/demo seed accounts only. Do not change Brandon Biggs (@brandonbiggs) or his existing photo at /brandon-biggs.jpg.
+
+Important: seed users currently default showPhotoOnPublic to false, and the public-view avatar helper only returns photoUrl when showPhotoOnPublic is true. Set showPhotoOnPublic to true for each of these accounts (in seed data and in the saved-data migration) so the new photos actually appear on public prayer cards, search, and other public views, not only on their own profile.
+
+Handle-to-filename mapping (photoUrl = /avatars/<filename>):
+
+@jordanhale      Jordan Hale        u_jordan     jordanhale.jpg
+@miriamc         Miriam Cole        u_miriam     miriamc.jpg
+@pastoreli       Eli Navarro        u_eli        pastoreli.jpg
+@hannahprays     Hannah Park        u_hannah     hannahprays.jpg
+@calebok         Caleb Okonkwo      u_caleb      calebok.jpg
+@anaray          Ana Ruiz           u_ana        anaray.jpg
+@sisruth         Ruth Adeyemi       u_ruth       sisruth.jpg
+@frjames         James O'Connell    u_james      frjames.jpg
+@norae           Nora Ellis         u_nora       norae.jpg
+@dkim            David Kim          u_david      dkim.jpg
+@aishat          Aisha Thomas       u_aisha      aishat.jpg
+@lukeb           Luke Brennan       u_luke       lukeb.jpg
+@gracew          Grace Whitaker     u_grace      gracew.jpg
+
+Attach all 13 JPEG files from public/avatars/ (or the files provided with this prompt). After publishing PrayerX only, confirm each photo shows on that user's profile and on a prayer card, and that Brandon Biggs is unchanged.

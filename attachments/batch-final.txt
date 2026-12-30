@@ -1,0 +1,8 @@
+PrayerX project only. Apply ALL of the following in this one pass (the attached text files hold the details for items 1-4); do not modify any other project; list files changed per item, and for item 3 explain the bug cause in 1-2 sentences.
+
+1. Chapel button: apply attached chapel-button.txt (the Chapel button is the church icon in the bottom bar; same width/style as Home, with a cross on top). The previous attempt was interrupted so this still needs doing.
+2. Heart sound: apply attached heart-sound.txt (soft low lub-dub Web Audio sound like the pray-for sound; describe how it is made).
+3. Follow request Approve bug: apply attached follow-approve-bug.txt.
+4. Boost button: apply attached boost-button.txt BUT use the attached image boost-dove-rays.jpg as the Boost icon instead of an outline icon: put it at public/boost-dove-rays.jpg, use it on prayer cards in the action bar AND in the ... menu replacing the current boost icon everywhere, size it to match the other action icons, crop/round it so its off-white background blends with the card. When not boosted show it slightly faded/grayscale; when boosted show it full color with a gold ring. Keep the boost count and toggle behavior, and the row must not wrap on phone.
+5. Bottom-bar praying hands (already outlined): also remove the dove badge from that icon completely (never shown there, even when daily prayers are unfinished). Keep the hands as the white outer outline only. Do not change the dove anywhere else, and do not change hands on prayer cards or the pray view.
+Bump the cache/seed version. Typecheck.

@@ -1,0 +1,6 @@
+In the PrayerX project only: let users arrange their groups in a custom order. 
+- Add a "Reorder" / "Edit order" option (e.g. a small pencil or handle icon at the end of the group chips row on Home, and in the groups list / desktop sidebar) that enters reorder mode.
+- In reorder mode, each group shows a drag handle and can be dragged up/down (list) or left/right (chips) into any position. Must work with touch on phones (press-and-hold to drag) and with mouse on desktop; also provide small up/down arrow buttons as an accessible fallback. "All" stays first and "Create" stays last; only real groups move.
+- Tap "Done" to save. The custom order is used everywhere groups are listed: Home group chips, the compose group picker, the groups/communities page and the desktop sidebar.
+- The order persists per user (saved with the rest of the app data, survives reload) and new groups are added at the end.
+Change nothing else. Do not modify any other project. Describe what was built and list the files changed.

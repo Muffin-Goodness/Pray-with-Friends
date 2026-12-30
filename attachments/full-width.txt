@@ -1,0 +1,10 @@
+PrayerX ONLY (never Upper Room / Prayer-App). Fix: width not correct on phone.
+
+On an iPhone the Communities page content (header divider, group card rows with Join buttons) stops ~25px (~5%) short of the right edge, leaving an empty strip where the dove floats. This came from the last fix that gave the dove a right-hand margin.
+
+1) Remove the reserved right gutter/margin/padding so EVERY page (home, Communities/groups, Explore, profile, prayer cards, header, sheets) spans the full viewport width on phones with normal symmetric side padding. Use width:100%, max-width:100vw, box-sizing:border-box, min-width:0 on flex children, no horizontal overflow (overflow-x hidden).
+2) The dove button must be position:fixed in the bottom-right corner above the bottom bar, overlaying content (small safe margin from the edges only for the dove itself). It must NOT shrink or offset the layout.
+3) Add bottom padding to scroll containers (feed, communities list, explore, profile) so the last item and its buttons can scroll above the dove and bottom bar (include safe-area inset).
+Check every page. Keep all existing styles and features. Bump cache/seed version. Typecheck.
+
+4) Bottom-bar praying-hands icon: draw ONLY its perimeter as a white outline stroke (white #fff, ~2px, same as other bottom icons), fill:none / fill="none" on every path so the blue bar shows through inside the hands (no light/white fill, no inner lines). Keep the small dove badge on the corner while daily prayers are unfinished. Keep the card hands' behavior unchanged.

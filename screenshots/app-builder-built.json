@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "PrayerX",
+      "hasCanvas": false,
+      "bodyTextLen": 29262,
+      "bodyTextHash": "7d88e3f1110da3d418caf387dfcda86af1cab63651624f68c42a13af219708c8",
+      "bodyTextPrefix": "PrayerX ONE PRAYER CAN CHANGE EVERYTHING Home Explore 9+ Notific",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "PrayerX",
+      "hasCanvas": false,
+      "bodyTextLen": 26339,
+      "bodyTextHash": "59743dab5f206a7153fa07d355e8ad8d8c27763bf7f66c33196d6d5be254fd5c",
+      "bodyTextPrefix": "Demo · praying as Byron Talley PrayerX 9+ What’s on your heart, ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

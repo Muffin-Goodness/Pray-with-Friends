@@ -1,0 +1,11 @@
+PrayerX ONLY (never Upper Room / Prayer-App). Follow-up fixes. Keep all existing styles and batch 1-3 behavior. Nothing may overflow phone width.
+
+(a) The Explore/Search screen gets a clear "Public prayers" tab or section at the top. It shows the public feed, the same one as /explore?feed=public, and it must be reachable on phone from the bottom-bar Search icon (Explore tabs: Public prayers | Top prayers | Top answered, etc.).
+
+(b) On phone width, move the dove floating button so it no longer overlaps the right edge of the prayer cards or text. Give it a safe margin, and/or pad the feed's bottom/right.
+
+(c) On phone, the card "..." menu must fully fit on screen with all items visible including Boost, Share, Report. Use a bottom sheet on narrow screens, or open the menu upward when there's no room below. No internal scrolling needed.
+
+(d) Make Hannah's name consistent: "Hannah Park" everywhere, including on her prayers and the urgent prayer (seed data + display).
+
+Also bump seed/cache version so existing browsers pick up the fix. Typecheck.

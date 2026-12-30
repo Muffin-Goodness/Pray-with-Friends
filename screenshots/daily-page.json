@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/daily",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Upper Room",
+      "hasCanvas": false,
+      "bodyTextLen": 1152,
+      "bodyTextHash": "59eb1e98924b74f15a917cd9539d08050556f31f59d857ddf7dc730a218463c5",
+      "bodyTextPrefix": "Upper Room ONE PRAYER CAN CHANGE EVERYTHING Home Explore 3 Notif",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/daily-page.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Upper Room",
+      "hasCanvas": false,
+      "bodyTextLen": 618,
+      "bodyTextHash": "a9d564016c28fb416a50466d779aca4722a474c6c730cc5f9f78ac4f01394536",
+      "bodyTextPrefix": "Demo · praying as @jordanhale Daily Private · prayers to pray to",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/daily-page-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/daily-page.json"
+}

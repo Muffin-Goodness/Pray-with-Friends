@@ -1,0 +1,17 @@
+feed unprayed muted: {"ok":true,"muted":true,"cls":"shrink-0 praying-hands-muted size-[22px] origin-center transition-[transform,filter,opacity] duration-200 md:size-5 scale-100 opacity-90 group-hover/act:opacity-100"}
+after feed I prayed: {"pressed":3,"muted":false,"bursts":3}
+dialog visible: true
+room text: Prayer room | Upper Room |  | 1 of 3 remaining |  | DAILY LIST |  | James O'Connell |  | Storms on the coast this week. Holding this over every house that will lose power, every 
+after skip 1: 2 of 3 remaining
+after skip 2: 3 of 3 remaining
+after skip 3: Daily list complete
+no skip at i=3
+5 more visible: 1
+five-more card: Prayer room | Upper Room |  | 1 of 5 remaining |  | FIVE MORE |  | David Kim |  | Family dinner is a minefield this week. Praying we get through grace without a lecture. |  | Skip | I prayed
+family dinner: true
+room I prayed count: 1
+room icon muted before: true
+room burst count: 3
+room icon muted after: false
+privacy photo: true
+privacy name: true

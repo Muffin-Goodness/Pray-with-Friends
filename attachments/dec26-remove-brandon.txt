@@ -1,0 +1,9 @@
+Pray with Friends project only (https://prayerx.grok.me). Byron now wants Brandon Biggs removed completely. This new instruction overrides every earlier instruction to keep Brandon Biggs visible.
+
+Remove Brandon Biggs's account and profile (/brandonbiggs), his name, his profile photo (/brandon-biggs.jpg and any copies), and all of his prayers, posts, comments, and related notifications from the entire site. Remove him from feeds, search, suggestions, groups, member lists, follows, bookmarks, and direct profile or prayer links. Remove his photo and any data files dedicated to him from the public files and deployed bundle. Remove mentions of his name from other content without deleting unrelated prayers written by other people.
+
+Add a migration that removes the same account, content, and references from existing saved data in localStorage (upperroom-v4), so returning users and the iPhone app also stop seeing him. Do not reset or clear all saved data. Make sure no seed, migration, or refresh restores him later.
+
+Preserve everything else, including the recent group privacy fix, leader controls, Byron's chosen profile photo, Byron's streak of 0, and the iOS notification crash fix. Do not touch Upper Room, Muffin-Goodness/Prayer-App, or Prayer Works. Change nothing else.
+
+Build and deploy the current build yourself to https://prayerx.grok.me. Do not unpublish.

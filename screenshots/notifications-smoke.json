@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/notifications",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "PrayerX",
+      "hasCanvas": false,
+      "bodyTextLen": 1616,
+      "bodyTextHash": "d0c6d41434468bb28df37112be41db29eb954bceda44af2031e68c97e25e70b3",
+      "bodyTextPrefix": "Home Explore 4 Notifications Messages Bookmarks Communities Prof",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/notifications-smoke.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "PrayerX",
+      "hasCanvas": false,
+      "bodyTextLen": 1124,
+      "bodyTextHash": "38705234c64d813a55b9ee3ee912b2ab198e79e05cfb262dde792d8b9092b79f",
+      "bodyTextPrefix": "Demo · praying as @jordanhale Notifications MC Miriam Cole praye",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/notifications-smoke-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/notifications-smoke.json"
+}
