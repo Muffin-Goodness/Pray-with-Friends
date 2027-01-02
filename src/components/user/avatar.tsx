@@ -7,8 +7,8 @@ import type { User, Visibility } from "@/lib/types";
 /** Default until Byron chooses a photo. A saved photoUrl, including a crop, wins. */
 const BYRON_PHOTO = "/avatars/byrontalley.jpg";
 
-function initials(name: string) {
-  const parts = name?.trim().split(/\s+/);
+function initials(name?: string) {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
   const a = parts[0]?.[0] ?? "";
   const b = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";
   return (a + b).toUpperCase();
@@ -77,7 +77,7 @@ export function UserAvatar({
     </span>
   );
 
-  if (!link) return inner;
+  if (!link || !user?.handle) return inner;
 
   return (
     <Link
