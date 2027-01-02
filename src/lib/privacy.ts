@@ -15,7 +15,7 @@ export function nameForAudience(user: User, visibility?: Visibility) {
 }
 
 export function photoForAudience(user: User, visibility?: Visibility) {
-  if (!user.photoUrl) return undefined;
+  if (!user?.photoUrl) return undefined;
   if (visibility === "public" && !user.showPhotoOnPublic) return undefined;
-  return user.photoUrl;
+  return user?.photoUrl;
 }

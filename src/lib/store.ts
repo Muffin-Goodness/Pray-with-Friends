@@ -1666,12 +1666,12 @@ export const usePrayerStore = create<PrayerStore>()(
             const hannah = u.id === "u_hannah";
             const photoUrl =
               u.id === "u_jordan"
-                ? u.photoUrl?.trim()
-                  ? u.photoUrl
+                ? u?.photoUrl?.trim()
+                  ? u?.photoUrl
                   : "/avatars/byrontalley.jpg"
                 : seeded?.showPhotoOnPublic && seeded.photoUrl
-                  ? seeded.photoUrl
-                  : u.photoUrl;
+                  ? seeded?.photoUrl
+                  : u?.photoUrl;
             return {
               ...u,
               name: scrubRemovedName(u.id === "u_jordan" ? "Byron Talley" : hannah ? "Hannah Park" : u.name),
