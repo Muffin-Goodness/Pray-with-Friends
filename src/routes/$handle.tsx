@@ -137,7 +137,7 @@ function Profile({ user }: { user: User }) {
   const prayedByMe = usePrayerStore((s) => s.prayedByMe);
   const isMe = user?.id === me;
   const livePrayersPrayed = usePrayerStore(
-    (s) => s.users.find((u) => u.id === user?.id)?.prayersPrayed ?? user.prayersPrayed ?? 0,
+    (s) => s.users.find((u) => u.id === user?.id)?.prayersPrayed ?? user?.prayersPrayed ?? 0,
   );
   const lifetimeDays = usePrayerStore((s) => (isMe ? lifetimeDaysCount(s.habit) : 0));
   const streak = usePrayerStore((s) => s.habit.streak);

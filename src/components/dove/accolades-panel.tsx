@@ -31,7 +31,7 @@ export function AccoladesPanel() {
   const habit = usePrayerStore((s) => s.habit);
   const prayers = usePrayerStore((s) => s.prayers);
   const prayedIds = usePrayerStore((s) => s.prayedByMe);
-  const offered = me.prayersPrayed ?? 0;
+  const offered = me?.prayersPrayed ?? 0;
   const submitted = prayers.filter((p) => me != null && p.authorId === me?.id && !p.replyToId && !p.liftOfId).length;
   const streak = habit?.streak ?? 0;
   const best = Math.max(habit?.bestStreak ?? 0, streak);

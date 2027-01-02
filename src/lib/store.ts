@@ -95,7 +95,7 @@ function dropDaily(saves: DailySave[], prayerId: string): DailySave[] {
 
 function bumpPrayersPrayed(users: User[], userId: string): User[] {
   return users.map((u) =>
-    u.id === userId ? { ...u, prayersPrayed: (u.prayersPrayed ?? 0) + 1 } : u,
+    u.id === userId ? { ...u, prayersPrayed: (u?.prayersPrayed ?? 0) + 1 } : u,
   );
 }
 
@@ -1462,7 +1462,7 @@ export const usePrayerStore = create<PrayerStore>()(
           })),
         };
         const seed = createSeed();
-        const seedCounts = new Map(seed.users.map((u) => [u.id, u.prayersPrayed]));
+        const seedCounts = new Map(seed.users.map((u) => [u.id, u?.prayersPrayed]));
         const starred = state.starredByMe ?? [];
         const prayed = state.prayedByMe ?? [];
         const prayers = state.prayers ?? [];
@@ -1683,7 +1683,7 @@ export const usePrayerStore = create<PrayerStore>()(
               photoUrl: photoUrl?.includes("brandon-biggs") ? undefined : photoUrl,
               hidden: u.hidden,
               prayersPrayed:
-                typeof u.prayersPrayed === "number" ? u.prayersPrayed : (seedCounts.get(u.id) ?? 0),
+                typeof u?.prayersPrayed === "number" ? u?.prayersPrayed : (seedCounts.get(u.id) ?? 0),
               currentStreak: u.id === "u_jordan" ? 0 : (u.currentStreak ?? seeded?.currentStreak),
               bestStreak: u.bestStreak ?? seeded?.bestStreak,
               yearRibbons: u.yearRibbons ?? seeded?.yearRibbons,

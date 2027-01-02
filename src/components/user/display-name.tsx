@@ -49,7 +49,7 @@ export function DisplayName({
       >
         {label}
       </Link>
-      <WarriorMark count={user.prayersPrayed ?? 0} />
+      <WarriorMark count={user?.prayersPrayed ?? 0} />
     </span>
   );
 }
