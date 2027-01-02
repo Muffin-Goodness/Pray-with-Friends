@@ -37,7 +37,7 @@ export function UserAvatar({
   const photo = isByron(user)
     ? photoForAudience({ ...user, photoUrl: byronPhoto, showPhotoOnPublic: user?.showPhotoOnPublic ?? true }, visibility)
     : photoForAudience(user, visibility);
-  const gold = !photo && isGoldMark(user.hue);
+  const gold = !photo && isGoldMark(user?.hue);
   const inner = (
     <span
       className={cn(
@@ -48,7 +48,7 @@ export function UserAvatar({
       style={{
         width: size,
         height: size,
-        background: photo || gold ? undefined : oliveGoldGradient(user.hue),
+        background: photo || gold ? undefined : oliveGoldGradient(user?.hue),
         boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.08)",
       }}
       aria-hidden={!link}
