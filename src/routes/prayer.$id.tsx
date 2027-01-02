@@ -55,7 +55,7 @@ function PrayerDetail() {
   if (!viewerCanSeePrayer(target, me, joined)) return <NotFound />;
 
   const author = users.find((u) => u.id === target.authorId);
-  if (!author || (isHiddenUser(author) && !brandonVisibleOnPrayer(author.id, target, me))) return <NotFound />;
+  if (!author || (isHiddenUser(author) && !brandonVisibleOnPrayer(author?.id, target, me))) return <NotFound />;
 
   return (
     <PrayerDetailBody
@@ -171,7 +171,7 @@ function PrayerDetailBody({
           ) : null}
           <OverflowMenu
             prayerId={target.id}
-            isOwn={author.id === me}
+            isOwn={author?.id === me}
             asPublic={viewingPublic && target.visibility !== "public"}
           />
         </div>
@@ -213,7 +213,7 @@ function PrayerDetailBody({
         <div className="mt-1 border-t border-border">
           <ActionBar
             prayerId={target.id}
-            authorId={author.id}
+            authorId={author?.id}
             prayedCount={target.prayedCount}
             asPublic={viewingPublic && target.visibility !== "public"}
             replyCount={replies.length}

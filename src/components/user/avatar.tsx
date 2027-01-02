@@ -15,7 +15,7 @@ function initials(name: string) {
 }
 
 function isByron(user: User) {
-  return !!user && (user.id === "u_jordan" || user.handle === "byrontalley" || user.name === "Byron Talley");
+  return !!user && (user?.id === "u_jordan" || user?.handle === "byrontalley" || user?.name === "Byron Talley");
 }
 
 export function UserAvatar({
@@ -70,7 +70,7 @@ export function UserAvatar({
             )}
             style={{ fontSize: Math.max(11, Math.round(size * 0.34)) }}
           >
-            {initials(user.name)}
+            {initials(user?.name)}
           </span>
         </>
       )}
@@ -82,7 +82,7 @@ export function UserAvatar({
   return (
     <Link
       to="/$handle"
-      params={{ handle: user.handle }}
+      params={{ handle: user?.handle }}
       className="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       onClick={(e) => {
         e.stopPropagation();
@@ -90,7 +90,7 @@ export function UserAvatar({
         e.preventDefault();
         beforeNavigate();
       }}
-      aria-label={`${user.name}'s profile`}
+      aria-label={`${user?.name}'s profile`}
     >
       {inner}
     </Link>

@@ -16,7 +16,7 @@ export function PrayerUpdates({ prayer }: { prayer: Prayer }) {
   const openComposer = usePrayerStore((s) => s.openUpdateComposer);
   const closeComposer = usePrayerStore((s) => s.closeUpdateComposer);
   const [confirmId, setConfirmId] = useState<string | null>(null);
-  const author = users.find((user) => user.id === prayer.authorId);
+  const author = users.find((user) => user?.id === prayer.authorId);
   const mine = prayer.authorId === me;
   const updates = prayer.updates ?? [];
   const composing = mine && openFor === prayer.id;
@@ -29,7 +29,7 @@ export function PrayerUpdates({ prayer }: { prayer: Prayer }) {
           <p className="text-xs font-bold tracking-wide text-[#4FA3D9]">Updates</p>
           <ul className="mt-1">
             {updates.map((update) => {
-              const who = users.find((user) => user.id === prayer.authorId) ?? author;
+              const who = users.find((user) => user?.id === prayer.authorId) ?? author;
               return (
                 <li key={update.id} className="border-t border-[#D9A92A]/40 py-2 first:border-t-0">
                   <div className="flex items-center gap-2">

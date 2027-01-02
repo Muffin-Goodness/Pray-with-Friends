@@ -201,13 +201,13 @@ export function MembersScreenFor({
       </div>
       <ul>
         {members.map((user) => {
-          const leader = user.id === leaderId;
+          const leader = user?.id === leaderId;
           return (
-            <li key={user.id} className="flex items-center gap-3 border-b border-border px-4 py-3">
+            <li key={user?.id} className="flex items-center gap-3 border-b border-border px-4 py-3">
               <UserAvatar user={user} size={40} link={false} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-bold">{user.name}</span>
-                {user.id === meId ? <span className="text-sm text-muted">You</span> : null}
+                <span className="block truncate font-bold">{user?.name}</span>
+                {user?.id === meId ? <span className="text-sm text-muted">You</span> : null}
               </span>
               {leader ? (
                 <span className="rounded-full border border-[#D9A92A] bg-[#F6CC46] px-3 py-1 text-xs font-bold text-[#3a2a08]">
@@ -296,23 +296,23 @@ export function AddPeopleScreen({
       <p className="px-4 pb-1 text-xs font-bold tracking-wide text-muted">SUGGESTED</p>
       <ul>
         {justAdded.map((user) => (
-          <li key={user.id} className="flex items-center gap-3 border-b border-border px-4 py-3">
+          <li key={user?.id} className="flex items-center gap-3 border-b border-border px-4 py-3">
             <UserAvatar user={user} size={40} link={false} />
-            <span className="min-w-0 flex-1 truncate font-bold">{user.name}</span>
+            <span className="min-w-0 flex-1 truncate font-bold">{user?.name}</span>
             <span className="inline-flex h-8 items-center gap-1 rounded-full border border-[#D9A92A] bg-[#F6CC46] px-3 text-sm font-bold text-[#3a2a08]">
               <Check className="size-3.5" /> Added
             </span>
           </li>
         ))}
         {people.map((user) => (
-          <li key={user.id} className="flex items-center gap-3 border-b border-border px-4 py-3">
+          <li key={user?.id} className="flex items-center gap-3 border-b border-border px-4 py-3">
             <UserAvatar user={user} size={40} link={false} />
-            <span className="min-w-0 flex-1 truncate font-bold">{user.name}</span>
+            <span className="min-w-0 flex-1 truncate font-bold">{user?.name}</span>
             <button
               type="button"
               onClick={() => {
-                add(groupId, user.id);
-                setAdded((ids) => (ids.includes(user.id) ? ids : [...ids, user.id]));
+                add(groupId, user?.id);
+                setAdded((ids) => (ids.includes(user?.id) ? ids : [...ids, user?.id]));
               }}
               className="h-8 rounded-full bg-primary px-4 text-sm font-bold text-primary-fg"
             >
@@ -347,13 +347,13 @@ function RemoveDialog({
   onCancel: () => void;
   onRemove: () => void;
 }) {
-  const given = firstName(user.name);
+  const given = firstName(user?.name);
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 p-4">
       <div role="dialog" aria-modal="true" className="w-full max-w-sm rounded-2xl bg-surface p-4 text-fg shadow-xl">
         <div className="flex items-center gap-3">
           <UserAvatar user={user} size={48} link={false} />
-          <h2 className="text-lg font-bold">Remove {user.name}?</h2>
+          <h2 className="text-lg font-bold">Remove {user?.name}?</h2>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           {given} will no longer be in {groupName} and won’t see its prayers. Prayers {given} already posted stay in the group.

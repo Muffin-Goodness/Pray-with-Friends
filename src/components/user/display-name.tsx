@@ -20,7 +20,7 @@ export function DisplayName({
   /** Show the full name and let it wrap instead of truncating. */
   full?: boolean;
 }) {
-  const label = full ? user.name : nameForAudience(user, visibility);
+  const label = full ? user?.name : nameForAudience(user, visibility);
   return (
     <span
       className={cn(
@@ -31,7 +31,7 @@ export function DisplayName({
     >
       <Link
         to="/$handle"
-        params={{ handle: user.handle }}
+        params={{ handle: user?.handle }}
         className={cn(
           "cursor-pointer font-bold text-fg hover:underline",
           full

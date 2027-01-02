@@ -43,17 +43,17 @@ const CHURCH_NAME: Record<string, string> = {
 function affiliation(user: User, communities: Community[]) {
   const profiles = usePrayerStore.getState().groupProfiles ?? {};
   const memberships = usePrayerStore.getState().memberships ?? {};
-  const churchId = CHURCH_ID[user.id];
-  const inChapel = (memberships.church ?? []).includes(user.id);
+  const churchId = CHURCH_ID[user?.id];
+  const inChapel = (memberships.church ?? []).includes(user?.id);
   const chapel = profiles.church?.name?.trim() || "Outpost Chapel";
   const churches: string[] = [];
   if (churchId && churchId !== "ch_outpost" && CHURCH_NAME[churchId]) churches.push(CHURCH_NAME[churchId]);
   if (inChapel) churches.push(chapel);
-  const ordered = [...(USER_GROUPS[user.id] ?? [])];
+  const ordered = [...(USER_GROUPS[user?.id] ?? [])];
   for (const id of Object.keys(memberships)) {
-    if (id !== "church" && !ordered.includes(id) && (memberships[id] ?? []).includes(user.id)) ordered.push(id);
+    if (id !== "church" && !ordered.includes(id) && (memberships[id] ?? []).includes(user?.id)) ordered.push(id);
   }
-  const groupId = ordered.find((id) => (memberships[id] ?? []).includes(user.id));
+  const groupId = ordered.find((id) => (memberships[id] ?? []).includes(user?.id));
   const group = groupId
     ? profiles[groupId]?.name?.trim() || communities.find((c) => c.id === groupId)?.name
     : undefined;
@@ -135,9 +135,9 @@ function Profile({ user }: { user: User }) {
   const users = usePrayerStore((s) => s.users);
   const communities = usePrayerStore((s) => s.communities);
   const prayedByMe = usePrayerStore((s) => s.prayedByMe);
-  const isMe = user.id === me;
+  const isMe = user?.id === me;
   const livePrayersPrayed = usePrayerStore(
-    (s) => s.users.find((u) => u.id === user.id)?.prayersPrayed ?? user.prayersPrayed ?? 0,
+    (s) => s.users.find((u) => u.id === user?.id)?.prayersPrayed ?? user.prayersPrayed ?? 0,
   );
   const lifetimeDays = usePrayerStore((s) => (isMe ? lifetimeDaysCount(s.habit) : 0));
   const streak = usePrayerStore((s) => s.habit.streak);
@@ -149,24 +149,24 @@ function Profile({ user }: { user: User }) {
   const myRibbons = usePrayerStore((s) => s.habit.ribbons);
 
   const followersList = useMemo(
-    () => relatedPeople(user.id, follows, users, "followers"),
-    [user.id, follows, users],
+    () => relatedPeople(user?.id, follows, users, "followers"),
+    [user?.id, follows, users],
   );
   const followingList = useMemo(
-    () => relatedPeople(user.id, follows, users, "following"),
-    [user.id, follows, users],
+    () => relatedPeople(user?.id, follows, users, "following"),
+    [user?.id, follows, users],
   );
   const minePrayed = useMemo(
-    () => prayedList(user.id, prayers, isMe ? prayedByMe : []),
-    [user.id, prayers, isMe, prayedByMe],
+    () => prayedList(user?.id, prayers, isMe ? prayedByMe : []),
+    [user?.id, prayers, isMe, prayedByMe],
   );
 
   const authored = useMemo(
     () =>
       prayers
-        .filter((p) => p.authorId === user.id && !p.replyToId && viewerCanSeePrayer(p, me, joined))
+        .filter((p) => p.authorId === user?.id && !p.replyToId && viewerCanSeePrayer(p, me, joined))
         .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
-    [prayers, user.id, me, joined, memberships, viewerReady],
+    [prayers, user?.id, me, joined, memberships, viewerReady],
   );
   const prayed = useMemo(() => {
     if (!isMe) return [];
@@ -184,7 +184,7 @@ function Profile({ user }: { user: User }) {
 
   return (
     <>
-      <PageHeader title={user.name} subtitle={`${authored.filter((p) => !p.liftOfId).length} prayers`} back="/" />
+      <PageHeader title={user?.name} subtitle={`${authored.filter((p) => !p.liftOfId).length} prayers`} back="/" />
       <div className="relative h-32 sm:h-40" style={{ background: profileBannerBackground() }} />
       <div className="relative px-4">
         <div className="-mt-16 flex items-end justify-between">
@@ -217,14 +217,14 @@ function Profile({ user }: { user: User }) {
             </div>
           ) : (
             <div className="mb-3 flex items-center gap-1">
-              <FollowButton userId={user.id} />
+              <FollowButton userId={user?.id} />
               <ProfileMore user={user} />
             </div>
           )}
         </div>
         <div className="mt-3">
           <h1 className="inline-flex items-center gap-1.5 text-xl font-extrabold">
-            {user.name}
+            {user?.name}
             {user.privateAccount ? <Lock className="size-4 text-muted" aria-label="Private account" /> : null}
             <WarriorMark count={livePrayersPrayed} />
           </h1>
@@ -232,12 +232,12 @@ function Profile({ user }: { user: User }) {
             <TitleLine best={bestStreak} />
             <StreakMedal streak={currentStreak} />
           </div>
-          <p className="mt-3 text-[15px] leading-relaxed text-pretty">{user.bio}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-pretty">{user?.bio}</p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-            {user.location ? (
+            {user?.location ? (
               <span className="inline-flex items-center gap-1">
                 <MapPin className="size-4" />
-                {user.location}
+                {user?.location}
               </span>
             ) : null}
             <span className="inline-flex items-center gap-1">
@@ -345,7 +345,7 @@ function ProfileMore({ user }: { user: User }) {
   const muted = usePrayerStore((s) => s.mutedUrgentIds);
   const mute = usePrayerStore((s) => s.muteUrgent);
   const unmute = usePrayerStore((s) => s.unmuteUrgent);
-  const isMuted = (muted ?? []).includes(user.id);
+  const isMuted = (muted ?? []).includes(user?.id);
   return (
     <div className="relative">
       <button
@@ -363,8 +363,8 @@ function ProfileMore({ user }: { user: User }) {
             <button
               type="button"
               onClick={() => {
-                if (isMuted) unmute(user.id);
-                else mute(user.id);
+                if (isMuted) unmute(user?.id);
+                else mute(user?.id);
                 setOpen(false);
               }}
               className="w-full px-4 py-3 text-left text-sm font-bold hover:bg-hover"

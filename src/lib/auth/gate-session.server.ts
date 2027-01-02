@@ -243,7 +243,7 @@ export function gateIdentitySessions() {
               });
               if (existing?.session && existing.user) {
                 const accounts = await ctx.context.internalAdapter
-                  .findAccounts(existing.user.id)
+                  .findAccounts(existing.user?.id)
                   .catch((err) => {
                     console.error(`${LOG} findAccounts failed`, err);
                     return null;
@@ -251,7 +251,7 @@ export function gateIdentitySessions() {
                 if (!accounts) {
                   console.error(
                     `${LOG} could not load accounts for existing session user`,
-                    { userId: existing.user.id },
+                    { userId: existing.user?.id },
                   );
                   return;
                 }
@@ -309,7 +309,7 @@ export function gateIdentitySessions() {
               if (!sessionValue) {
                 console.error(
                   `${LOG} session created in DB but cookie was not emitted`,
-                  { userId: result.data.user.id },
+                  { userId: result.data.user?.id },
                 );
                 return;
               }

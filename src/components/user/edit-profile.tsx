@@ -11,9 +11,9 @@ const VIEW = 280;
 
 export function EditProfileDialog({ user, onClose }: { user: User; onClose: () => void }) {
   const update = usePrayerStore((s) => s.updateProfile);
-  const [name, setName] = useState(user.name);
-  const [bio, setBio] = useState(user.bio);
-  const [location, setLocation] = useState(user.location);
+  const [name, setName] = useState(user?.name);
+  const [bio, setBio] = useState(user?.bio);
+  const [location, setLocation] = useState(user?.location);
   const [photoUrl, setPhotoUrl] = useState(user?.photoUrl);
   const [cropFile, setCropFile] = useState<File | null>(null);
   const [showPhotoOnPublic, setShowPhotoOnPublic] = useState(Boolean(user.showPhotoOnPublic));
@@ -28,7 +28,7 @@ export function EditProfileDialog({ user, onClose }: { user: User; onClose: () =
       return;
     }
     update({
-      name: name.trim() || user.name,
+      name: name.trim() || user?.name,
       bio,
       location,
       photoUrl: nextPhoto,
@@ -41,7 +41,7 @@ export function EditProfileDialog({ user, onClose }: { user: User; onClose: () =
 
   const preview: User = {
     ...user,
-    name: name.trim() || user.name,
+    name: name.trim() || user?.name,
     photoUrl,
   };
 

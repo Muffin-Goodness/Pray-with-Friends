@@ -524,7 +524,7 @@ function ActivityFeed({ hiddenIds }: { hiddenIds: readonly string[] }) {
       <ul className="mt-2 overflow-hidden">
         {visibleRows.map((row) => {
           const user = users.find((u) => u.id === row.userId);
-          if (!user || isHiddenId(user.id)) return null;
+          if (!user || isHiddenId(user?.id)) return null;
           return (
             <li
               key={row.key}
@@ -549,7 +549,7 @@ function ActivityFeed({ hiddenIds }: { hiddenIds: readonly string[] }) {
                 <UserAvatar user={user} size={44} link={false} className="!rounded-xl" />
                 <span className="min-w-0 flex-1">
                   <span className="flex min-w-0 items-baseline gap-1">
-                    <span className="truncate text-sm font-extrabold text-[#1C2430]">{user.name}</span>
+                    <span className="truncate text-sm font-extrabold text-[#1C2430]">{user?.name}</span>
                     {row.tag ? <span className="shrink-0 text-xs font-medium text-muted">· {row.tag}</span> : null}
                   </span>
                   <span className="mt-0.5 flex items-center gap-1.5 text-sm text-[#3d4654]">

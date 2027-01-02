@@ -97,7 +97,7 @@ function InnerCard({
   const author = users.find((u) => u.id === prayer.authorId);
   const parent = prayer.replyToId ? prayers.find((p) => p.id === prayer.replyToId) : undefined;
   const parentAuthor = parent ? users.find((u) => u.id === parent.authorId) : undefined;
-  if (!author || (isHiddenUser(author) && !brandonVisibleOnPrayer(author.id, prayer, me))) return null;
+  if (!author || (isHiddenUser(author) && !brandonVisibleOnPrayer(author?.id, prayer, me))) return null;
   const face = asPublic ? "public" : prayer.visibility;
   const isDetail = variant === "detail";
   const isEmbed = variant === "embed";
@@ -275,7 +275,7 @@ function InnerCard({
               {showUrgent && prayer.urgentUntil ? (
                 <UrgentBadge until={prayer.urgentUntil} createdAt={prayer.createdAt} />
               ) : null}
-              <OverflowMenu prayerId={prayer.id} isOwn={author.id === me} asPublic={asPublic} />
+              <OverflowMenu prayerId={prayer.id} isOwn={author?.id === me} asPublic={asPublic} />
             </div>
           </div>
         </div>
@@ -299,7 +299,7 @@ function InnerCard({
         {!isEmbed ? (
           <ActionBar
             prayerId={prayer.id}
-            authorId={author.id}
+            authorId={author?.id}
             prayedCount={prayer.prayedCount}
             asPublic={asPublic}
             replyCount={visibleCommentCount(
@@ -338,7 +338,7 @@ export function OverflowMenu({ prayerId, isOwn, asPublic: _asPublic = false }: {
   const deletePrayer = usePrayerStore((s) => s.deletePrayer);
   const prayer = usePrayerStore((s) => s.prayers.find((p) => p.id === prayerId));
   const users = usePrayerStore((s) => s.users);
-  const author = users.find((user) => user.id === prayer?.authorId);
+  const author = users.find((user) => user?.id === prayer?.authorId);
   const canShareImage = Boolean(prayer && prayer.visibility !== "private" && (prayer.visibility === "public" || prayer.alsoPublic));
   const saves = usePrayerStore((s) => s.dailySaves);
   const hidden = usePrayerStore((s) => s.dailyHidden);
@@ -658,9 +658,9 @@ export function WhoCard({ user, showHandle = false }: { user: User; showHandle?:
       <UserAvatar user={user} size={40} />
       <div className="min-w-0 flex-1">
         <DisplayName user={user} full={showHandle} />
-        {showHandle ? <p className="truncate text-sm text-muted">@{user.handle}</p> : null}
+        {showHandle ? <p className="truncate text-sm text-muted">@{user?.handle}</p> : null}
       </div>
-      <FollowButton userId={user.id} compact />
+      <FollowButton userId={user?.id} compact />
     </div>
   );
 }

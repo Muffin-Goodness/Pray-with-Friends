@@ -6,12 +6,12 @@ export function firstName(name: string) {
 
 /** Public cards and alerts use the full name when that person has asked for it. */
 export function personLabel(user: Pick<User, "name" | "showFullNameOnPublic">) {
-  return user.showFullNameOnPublic ? user.name : firstName(user.name);
+  return user.showFullNameOnPublic ? user?.name : firstName(user?.name);
 }
 
 export function nameForAudience(user: User, visibility?: Visibility) {
-  if (visibility === "public" && !user.showFullNameOnPublic) return firstName(user.name);
-  return user.name;
+  if (visibility === "public" && !user.showFullNameOnPublic) return firstName(user?.name);
+  return user?.name;
 }
 
 export function photoForAudience(user: User, visibility?: Visibility) {

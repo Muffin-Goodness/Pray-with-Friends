@@ -229,11 +229,11 @@ const REMOVED_ACCOUNT_IDS = new Set(["u_anatoly"]);
 function isRemovedAccount(user?: { id?: string; handle?: string; name?: string } | null) {
   if (!user) return false;
   // Brandon stays in saved data so Prayer Warriors can show him. He stays hidden everywhere else.
-  if (!user || user.id === "u_brandon") return false;
-  const handle = (user.handle ?? "").trim().toLowerCase();
-  const name = (user.name ?? "").trim().toLowerCase();
+  if (!user || user?.id === "u_brandon") return false;
+  const handle = (user?.handle ?? "").trim().toLowerCase();
+  const name = (user?.name ?? "").trim().toLowerCase();
   return (
-    REMOVED_ACCOUNT_IDS.has(user.id ?? "") ||
+    REMOVED_ACCOUNT_IDS.has(user?.id ?? "") ||
     handle === "brandonbiggs" ||
     handle === "blakebennett" ||
     handle === "anatoly" ||
@@ -1404,7 +1404,7 @@ export const usePrayerStore = create<PrayerStore>()(
         };
         const removedUserIds = new Set<string>(REMOVED_ACCOUNT_IDS);
         for (const user of incoming.users ?? []) {
-          if (isRemovedAccount(user)) removedUserIds.add(user.id);
+          if (isRemovedAccount(user)) removedUserIds.add(user?.id);
         }
         const stripUser = (id?: string | null) => !!id && removedUserIds.has(id);
         const dropUserKeys = <T,>(rec?: Record<string, T>) => {
@@ -1817,9 +1817,9 @@ export const usePrayerStore = create<PrayerStore>()(
               ([id, profile]) => [
                 id,
                 profile?.image?.includes("brandon-biggs")
-                  ? { ...profile, image: undefined, name: profile.name ? scrubRemovedName(profile.name) : profile.name }
+                  ? { ...profile, image: undefined, name: profile?.name ? scrubRemovedName(profile?.name) : profile?.name }
                   : profile?.name
-                    ? { ...profile, name: scrubRemovedName(profile.name) }
+                    ? { ...profile, name: scrubRemovedName(profile?.name) }
                     : profile,
               ],
             ),

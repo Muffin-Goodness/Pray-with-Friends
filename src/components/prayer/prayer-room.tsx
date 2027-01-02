@@ -395,14 +395,14 @@ export function PrayerRoom() {
                     user={author}
                     size={48}
                     visibility={current.visibility}
-                    beforeNavigate={() => leaveForProfile(author.handle)}
+                    beforeNavigate={() => leaveForProfile(author?.handle)}
                   />
                   <div className="min-w-0">
                     <DisplayName
                       user={author}
                       size="md"
                       visibility={current.visibility}
-                      beforeNavigate={() => leaveForProfile(author.handle)}
+                      beforeNavigate={() => leaveForProfile(author?.handle)}
                     />
                     <RequestedDate
                       iso={current.createdAt}
@@ -430,7 +430,7 @@ export function PrayerRoom() {
                 <div className="mt-6">
                   <ActionBar
                     prayerId={current.id}
-                    authorId={author.id}
+                    authorId={author?.id}
                     prayedCount={current.prayedCount}
                     replyCount={visibleCommentCount(
                       prayers,

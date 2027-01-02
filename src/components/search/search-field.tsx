@@ -101,11 +101,11 @@ export function SearchField({
                     {author ? (
                       <Link
                         to="/$handle"
-                        params={{ handle: author.handle }}
+                        params={{ handle: author?.handle }}
                         className="inline-flex min-h-11 cursor-pointer items-center text-sm font-bold"
                         onMouseDown={(e) => e.preventDefault()}
                       >
-                        {author.name}
+                        {author?.name}
                       </Link>
                     ) : null}
                     <Link
