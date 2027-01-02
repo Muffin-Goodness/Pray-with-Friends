@@ -33,9 +33,9 @@ export function UserAvatar({
   className?: string;
   beforeNavigate?: () => void;
 }) {
-  const byronPhoto = user.photoUrl?.trim() || BYRON_PHOTO;
+  const byronPhoto = user?.photoUrl?.trim() || BYRON_PHOTO;
   const photo = isByron(user)
-    ? photoForAudience({ ...user, photoUrl: byronPhoto, showPhotoOnPublic: user.showPhotoOnPublic ?? true }, visibility)
+    ? photoForAudience({ ...user, photoUrl: byronPhoto, showPhotoOnPublic: user?.showPhotoOnPublic ?? true }, visibility)
     : photoForAudience(user, visibility);
   const gold = !photo && isGoldMark(user.hue);
   const inner = (
