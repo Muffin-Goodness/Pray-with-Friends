@@ -109,7 +109,7 @@ export function UserButton() {
         />
       ) : (
         <span className="grid h-8 w-8 place-items-center rounded-full bg-black/10 text-sm font-medium dark:bg-white/20">
-          {label.charAt(0).toUpperCase()}
+          {label?.charAt(0).toUpperCase()}
         </span>
       )}
       <span className="text-sm font-medium">{label}</span>
