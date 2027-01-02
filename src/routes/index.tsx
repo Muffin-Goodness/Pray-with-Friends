@@ -71,8 +71,8 @@ function HomePage() {
   }, []);
 
   const followingIds = useMemo(() => {
-    return new Set(follows.filter((f) => f.followerId === me.id).map((f) => f.followeeId));
-  }, [follows, me.id]);
+    return new Set(follows.filter((f) => me != null && f.followerId === me.id).map((f) => f.followeeId));
+  }, [follows, me?.id]);
 
   const tabKey = groupId ?? "home";
   const groupName = groupId ? communities.find((c) => c.id === groupId)?.name : null;
@@ -82,13 +82,13 @@ function HomePage() {
       (p) => !p.replyToId && !p.liftOfId && !reported.includes(p.id) && !isHiddenId(p.authorId),
     );
     const visible = top.filter((p) => {
-      if (!viewerCanSeePrayer(p, me.id, joined)) return false;
+      if (!viewerCanSeePrayer(p, me?.id ?? "",  joined)) return false;
       if (!viewerReady) return true;
       if (groupId) return prayerGroupIds(p).includes(groupId);
-      return inMyPeople(p, me.id, joined, followingIds, boosts ?? []);
+      return inMyPeople(p, me?.id ?? "",  joined, followingIds, boosts ?? []);
     });
     return rankFeed(visible, muted ?? [], now);
-  }, [prayers, groupId, followingIds, me.id, reported, joined, memberships, boosts, muted, now, viewerReady]);
+  }, [prayers, groupId, followingIds, me?.id, reported, joined, memberships, boosts, muted, now, viewerReady]);
 
   const feed = useMemo(() => {
     const order = orders[tabKey];

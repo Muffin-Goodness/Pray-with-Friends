@@ -98,7 +98,7 @@ function NotificationsPage() {
         const prayer = n.prayerId ? prayers.find((p) => p.id === n.prayerId) : undefined;
         if (!actor || isHiddenUser(actor)) return null;
         if (n.type === "digest" && (!viewerReady || (n.groupId && !me != null && isGroupMember(n.groupId, me.id)))) return null;
-        const canReadPrayer = Boolean(viewerReady && prayer && viewerCanSeePrayer(prayer, me.id, []));
+        const canReadPrayer = Boolean(viewerReady && prayer && viewerCanSeePrayer(prayer, me?.id ?? "",  []));
         if (prayer && isHiddenId(prayer.authorId)) return null;
         const openProfile = () => navigate({ to: "/$handle", params: { handle: actor.handle } });
         return (

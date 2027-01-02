@@ -14,8 +14,8 @@ function FollowRequestsPage() {
   const users = usePrayerStore((s) => s.users);
   const followRequests = usePrayerStore((s) => s.followRequests);
   const requests = useMemo(
-    () => followRequests.filter((r) => r.toId === me.id && !isHiddenUser(users.find((u) => u.id === r.fromId))),
-    [followRequests, me.id],
+    () => followRequests.filter((r) => me != null && r.toId === me.id && !isHiddenUser(users.find((u) => u.id === r.fromId))),
+    [followRequests, me?.id],
   );
   const approve = usePrayerStore((s) => s.approveFollowRequest);
   const decline = usePrayerStore((s) => s.declineFollowRequest);

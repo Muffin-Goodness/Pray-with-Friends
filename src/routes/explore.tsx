@@ -54,9 +54,9 @@ function Explore() {
   const results = useMemo(() => {
     try {
       const people = matchPeople(users, query);
-      const prayerHits = matchPrayers(prayers, users, query, me.id, joined, reported);
+      const prayerHits = matchPrayers(prayers, users, query, me?.id ?? "", joined, reported);
       const visible = prayers.filter(
-        (p) => !p.replyToId && !p.liftOfId && !reported.includes(p.id) && !isHiddenId(p.authorId) && viewerCanSeePrayer(p, me.id, joined),
+        (p) => !p.replyToId && !p.liftOfId && !reported.includes(p.id) && !isHiddenId(p.authorId) && viewerCanSeePrayer(p, me?.id ?? "",  joined),
       );
       const topics = matchTopics(visible, query);
       const scripture = visible.filter((p) => scriptureMatches(p, query));
@@ -64,12 +64,12 @@ function Explore() {
     } catch {
       return { people: [], prayerHits: [] as Prayer[], topics: [] as TopicHit[], scripture: [] as Prayer[] };
     }
-  }, [users, prayers, query, me.id, joined, memberships, reported, viewerReady]);
+  }, [users, prayers, query, me?.id, joined, memberships, reported, viewerReady]);
 
   const answeredOn = answered === 1;
   const answeredPrayers = useMemo(
-    () => (answeredOn ? answeredGroupPrayers(prayers, query, me.id, joined, reported) : []),
-    [answeredOn, prayers, query, me.id, joined, memberships, reported, viewerReady],
+    () => (answeredOn ? answeredGroupPrayers(prayers, query, me?.id ?? "", joined, reported) : []),
+    [answeredOn, prayers, query, me?.id, joined, memberships, reported, viewerReady],
   );
   const empty =
     !answeredOn &&
@@ -88,10 +88,10 @@ function Explore() {
           !reported.includes(p.id) &&
           !isHiddenId(p.authorId) &&
           prayerIncludesPublic(p) &&
-          viewerCanSeePrayer(p, me.id, joined),
+          viewerCanSeePrayer(p, me?.id ?? "",  joined),
       )
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-  }, [prayers, reported, me.id, joined, memberships, viewerReady]);
+  }, [prayers, reported, me?.id, joined, memberships, viewerReady]);
 
   const tab: ExploreTab =
     feed === "public" || tabParam === "public" || !tabParam ? "public" : tabParam === "answered" ? "answered" : "top";
@@ -201,7 +201,7 @@ function Explore() {
             <PrayerCard
               key={p.id}
               prayer={p}
-              asPublic={!sharesPrayerGroup(me.id, p, joined) && (p.visibility === "public" || Boolean(p.alsoPublic))}
+              asPublic={!sharesPrayerGroup(me?.id ?? "",  p, joined) && (p.visibility === "public" || Boolean(p.alsoPublic))}
             />
           ))
         )
@@ -252,7 +252,7 @@ function Explore() {
             <PrayerCard
               key={p.id}
               prayer={p}
-              asPublic={!sharesPrayerGroup(me.id, p, joined) && prayerIncludesPublic(p)}
+              asPublic={!sharesPrayerGroup(me?.id ?? "",  p, joined) && prayerIncludesPublic(p)}
             />
           ))}
         </ResultSection>
