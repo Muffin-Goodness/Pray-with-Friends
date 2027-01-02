@@ -44,7 +44,7 @@ export function TopPrayers({
 
   const cap = expandTo ?? limit;
   const ranked = topPrayers(prayers, marks, {
-    meId: me.id,
+    meId: me?.id ?? "",
     joinedCommunityIds: joined,
     reportedIds: reported,
     period,
@@ -173,7 +173,7 @@ export function TopPrayers({
                     row.prayer,
                     joined,
                     row.prayer.visibility === "public" || row.prayer.alsoPublic ? "public" : undefined,
-                    me.id,
+                    me?.id ?? "",
                   )}
                   replyGroupId={
                     row.prayer.visibility === "public" || row.prayer.alsoPublic ? "public" : undefined

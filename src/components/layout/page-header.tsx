@@ -58,7 +58,7 @@ export function PageHeader({
 export function NotificationBell({ className }: { className?: string }) {
   const me = useCurrentUser();
   const unread = usePrayerStore((s) =>
-    notificationBadgeCount(s.notifications, s.followRequests, me.id, s.seenAt?.notifications),
+    notificationBadgeCount(s.notifications, s.followRequests, me?.id ?? "", s.seenAt?.notifications),
   );
   return (
     <Link

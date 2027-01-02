@@ -44,7 +44,7 @@ export function LeftNav() {
   });
   const me = useCurrentUser();
   const unread = usePrayerStore((s) =>
-    notificationBadgeCount(s.notifications, s.followRequests, me.id, s.seenAt?.notifications),
+    notificationBadgeCount(s.notifications, s.followRequests, me?.id ?? "", s.seenAt?.notifications),
   );
   const openCompose = usePrayerStore((s) => s.openCompose);
   const profileActive = path === `/${me.handle}`;

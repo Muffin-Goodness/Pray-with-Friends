@@ -59,8 +59,8 @@ export function Composer({
     Boolean(editing?.urgentUntil && new Date(editing.urgentUntil).getTime() > Date.now()),
   );
   const editGroup = editing?.visibility === "group" ? editing.communityId ?? editing.groupIds?.[0] : undefined;
-  const memberOf = (id?: string) => Boolean(id && isGroupMember(id, me.id));
-  const churches = viewerChurches(me.id, communities, groupProfiles);
+  const memberOf = (id?: string) => Boolean(id && isGroupMember(id, me?.id ?? ""));
+  const churches = viewerChurches(me?.id ?? "",  communities, groupProfiles);
   const editChurch =
     editing?.visibility === "church"
       ? churches.find((church) => church.id === editing.communityId || (editing.communityId === "ch_outpost" && church.id === "church"))
@@ -89,7 +89,7 @@ export function Composer({
   const needsGroup = visibility === "group" && !groupId && !communityId;
   const disabled = text.trim().length === 0 || remaining < 0 || needsGroup;
   const viewerGroupIds = communities
-    .filter((c) => c.id !== "church" && isGroupMember(c.id, me.id) && viewerCanListGroup(c.id, me.id))
+    .filter((c) => c.id !== "church" && isGroupMember(c.id, me?.id ?? "") && viewerCanListGroup(c.id, me?.id ?? ""))
     .map((c) => c.id);
   const groupList = orderedJoined(communities, viewerGroupIds, groupOrder);
   const selectedGroup = communities.find((c) => c.id === groupId);
@@ -117,7 +117,7 @@ export function Composer({
   useEffect(() => {
     if (replyToId || editing) return;
     if (communityId) {
-      if (!isGroupMember(communityId, me.id)) return;
+      if (!isGroupMember(communityId, me?.id ?? "")) return;
       setVisibility("group");
       setGroupId(communityId);
       setSharePublic(false);
@@ -125,11 +125,11 @@ export function Composer({
       return;
     }
     if (touchedAudience.current) return;
-    if (lastPostedGroupId && isGroupMember(lastPostedGroupId, me.id)) {
+    if (lastPostedGroupId && isGroupMember(lastPostedGroupId, me?.id ?? "")) {
       setVisibility("group");
       setGroupId(lastPostedGroupId);
     }
-  }, [communityId, replyToId, lastPostedGroupId, editing, me.id, memberships]);
+  }, [communityId, replyToId, lastPostedGroupId, editing, me?.id, memberships]);
 
   useEffect(() => {
     if (editing) return;
@@ -140,7 +140,7 @@ export function Composer({
       setGroupId(undefined);
       setVisibility("public");
     }
-  }, [visibility, groupId, churches, churchId, memberships, me.id, editing]);
+  }, [visibility, groupId, churches, churchId, memberships, me?.id, editing]);
 
   useEffect(() => {
     if (!collapsible || !expanded) return;

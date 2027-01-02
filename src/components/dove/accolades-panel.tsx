@@ -32,7 +32,7 @@ export function AccoladesPanel() {
   const prayers = usePrayerStore((s) => s.prayers);
   const prayedIds = usePrayerStore((s) => s.prayedByMe);
   const offered = me.prayersPrayed ?? 0;
-  const submitted = prayers.filter((p) => p.authorId === me.id && !p.replyToId && !p.liftOfId).length;
+  const submitted = prayers.filter((p) => me != null && p.authorId === me?.id && !p.replyToId && !p.liftOfId).length;
   const streak = habit?.streak ?? 0;
   const best = Math.max(habit?.bestStreak ?? 0, streak);
   const first = habit?.firstToPray ?? 0;
@@ -43,7 +43,7 @@ export function AccoladesPanel() {
   const tier = warriorTier(offered);
   const grace = graceStatus(habit);
   const ribbons = habit?.ribbons ?? [];
-  const witness = answeredWitnessStats(prayers, me.id, prayedIds);
+  const witness = answeredWitnessStats(prayers, me?.id ?? "",  prayedIds);
   const witnessTier = answeredTierAt(witness.answered);
   const prayedToday = usePrayedToday();
   const dark = useIsDark();

@@ -28,8 +28,8 @@ function WhoToFollow() {
   const me = useCurrentUser();
   const follows = usePrayerStore((s) => s.follows);
   const users = usePrayerStore((s) => s.users);
-  const followingIds = new Set(follows.filter((f) => f.followerId === me.id).map((f) => f.followeeId));
-  const suggestions = users.filter((u) => u.id !== me.id && !followingIds.has(u.id) && !isHiddenUser(u)).slice(0, 3);
+  const followingIds = new Set(follows.filter((f) => me != null && f.followerId === me?.id).map((f) => f.followeeId));
+  const suggestions = users.filter((u) => me == null || (u.id !== me?.id && !followingIds.has(u.id) && !isHiddenUser(u))).slice(0, 3);
   if (suggestions.length === 0) return null;
   return (
     <section className="mt-4 overflow-hidden rounded-2xl bg-surface text-fg">

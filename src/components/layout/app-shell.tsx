@@ -261,12 +261,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const boosts = usePrayerStore((s) => s.boosts);
   const reported = usePrayerStore((s) => s.reportedPrayerIds);
   const following = useMemo(
-    () => new Set(follows.filter((f) => f.followerId === me.id).map((f) => f.followeeId)),
-    [follows, me.id],
+    () => new Set(follows.filter((f) => me != null && f.followerId === me?.id).map((f) => f.followeeId)),
+    [follows, me?.id],
   );
   const chapelDot = useMemo(
-    () => unseenInScope(prayers, "home", me.id, joined, following, boosts ?? [], seenAt, reported),
-    [prayers, me.id, joined, following, boosts, seenAt, reported],
+    () => unseenInScope(prayers, "home", me?.id ?? "",  joined, following, boosts ?? [], seenAt, reported),
+    [prayers, me?.id, joined, following, boosts, seenAt, reported],
   );
 
   useEffect(() => {

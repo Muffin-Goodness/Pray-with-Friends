@@ -44,12 +44,12 @@ function NotificationsPage() {
   const decline = usePrayerStore((s) => s.declineFollowRequest);
   const followRequests = usePrayerStore((s) => s.followRequests);
   const pending = useMemo(
-    () => followRequests.filter((r) => me != null && r.toId === me.id && !isHiddenId(r.fromId)),
+    () => followRequests.filter((r) => me != null && r.toId === me?.id && !isHiddenId(r.fromId)),
     [followRequests, me?.id],
   );
   const muted = usePrayerStore((s) => s.mutedUrgentIds);
   const muteUrgent = usePrayerStore((s) => s.muteUrgent);
-  const mine = notifications.filter((n) => !n.recipientId || me != null && n.recipientId === me.id);
+  const mine = notifications.filter((n) => !n.recipientId || me != null && n.recipientId === me?.id);
   const pendingFrom = new Set(pending.map((r) => r.fromId));
   const unread = mine.some((n) => !n.read && n.type !== "follow_request") || pending.length > 0;
 
@@ -97,7 +97,7 @@ function NotificationsPage() {
         const actor = users.find((u) => u.id === n.actorId);
         const prayer = n.prayerId ? prayers.find((p) => p.id === n.prayerId) : undefined;
         if (!actor || isHiddenUser(actor)) return null;
-        if (n.type === "digest" && (!viewerReady || (n.groupId && !me != null && isGroupMember(n.groupId, me.id)))) return null;
+        if (n.type === "digest" && (!viewerReady || (n.groupId && !(me != null && isGroupMember(n.groupId, me?.id)))) return null;
         const canReadPrayer = Boolean(viewerReady && prayer && viewerCanSeePrayer(prayer, me?.id ?? "",  []));
         if (prayer && isHiddenId(prayer.authorId)) return null;
         const openProfile = () => navigate({ to: "/$handle", params: { handle: actor.handle } });
@@ -110,7 +110,7 @@ function NotificationsPage() {
             )}
             onClick={() => {
               if (n.type === "digest" && n.groupId) {
-                if (me != null && isGroupMember(n.groupId, me.id)) {
+                if (me != null && isGroupMember(n.groupId, me?.id)) {
                   void navigate({ to: "/communities/$id", params: { id: n.groupId } });
                 }
                 return;

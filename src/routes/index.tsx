@@ -71,7 +71,7 @@ function HomePage() {
   }, []);
 
   const followingIds = useMemo(() => {
-    return new Set(follows.filter((f) => me != null && f.followerId === me.id).map((f) => f.followeeId));
+    return new Set(follows.filter((f) => me != null && f.followerId === me?.id).map((f) => f.followeeId));
   }, [follows, me?.id]);
 
   const tabKey = groupId ?? "home";
