@@ -317,7 +317,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <div className="mobile-feed-pad flex min-h-full w-full min-w-0 max-w-full flex-col overflow-x-clip bg-cream text-fg md:min-h-dvh md:pb-0">
             <div className="app-header flex items-center gap-3 bg-primary px-4 py-2 text-sm font-semibold text-primary-fg">
-              <span className="min-w-0 truncate">Praying as {me.name}</span>
+              <span className="min-w-0 truncate">Praying as {me?.name}</span>
             </div>
             {children}
           </div>

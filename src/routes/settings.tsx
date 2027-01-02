@@ -33,7 +33,7 @@ function SettingsPage() {
       <PageHeader title="Settings" back="/" />
       <section className="border-b border-border px-4 py-5">
         <h2 className="text-sm font-bold text-muted">Account</h2>
-        <p className="mt-2 text-[15px] font-bold">{me.name}</p>
+        <p className="mt-2 text-[15px] font-bold">{me?.name}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           You’re signed in as a demo account. Prayer, follow, and compose actions stay in
           this browser.

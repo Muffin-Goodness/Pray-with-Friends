@@ -304,7 +304,7 @@ export function Composer({
           {sheet ? (
             <div className="mb-3 flex shrink-0 items-center gap-3">
               {hideAvatar ? null : <UserAvatar user={me} size={40} />}
-              <p className="min-w-0 truncate text-sm font-semibold">{me.name}</p>
+              <p className="min-w-0 truncate text-sm font-semibold">{me?.name}</p>
             </div>
           ) : null}
           <textarea

@@ -168,7 +168,7 @@ export function LeftNav() {
         >
           <UserAvatar user={me} size={40} link={false} />
           <span className="hidden min-w-0 flex-1 md:block">
-            <span className="block whitespace-normal text-sm font-bold leading-tight">{me.name}</span>
+            <span className="block whitespace-normal text-sm font-bold leading-tight">{me?.name}</span>
             <span className="block whitespace-normal text-sm text-chrome-muted">Edit profile</span>
           </span>
         </Link>

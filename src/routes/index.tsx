@@ -142,8 +142,8 @@ function HomePage() {
           setPull(0);
         }}
       >
-        <PlayfulDove variant="stage" name={firstName(me.name)} />
-        <HomeComposeCard name={firstName(me.name)} onWrite={() => openCompose()} />
+        <PlayfulDove variant="stage" name={firstName(me?.name)} />
+        <HomeComposeCard name={firstName(me?.name)} onWrite={() => openCompose()} />
         {pull > 8 || refreshing ? (
           <div className="flex justify-center py-2" aria-hidden>
             <img
