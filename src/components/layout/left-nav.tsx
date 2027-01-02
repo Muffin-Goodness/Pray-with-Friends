@@ -47,7 +47,7 @@ export function LeftNav() {
     notificationBadgeCount(s.notifications, s.followRequests, me?.id ?? "", s.seenAt?.notifications),
   );
   const openCompose = usePrayerStore((s) => s.openCompose);
-  const profileActive = path === `/${me.handle}`;
+  const profileActive = path === `/${me?.handle}`;
 
   return (
     <header className="sticky top-0 hidden h-dvh shrink-0 flex-col items-end px-2 text-cream md:flex md:w-nav">
@@ -127,7 +127,7 @@ export function LeftNav() {
             </span>
           </Link>
 
-          <Link to="/$handle" params={{ handle: me.handle }} aria-label="Me" className="group flex items-center">
+          <Link to="/$handle" params={{ handle: me?.handle }} aria-label="Me" className="group flex items-center">
             <span className="relative my-0.5 flex items-center gap-5 rounded-full py-3 pr-6 pl-3 transition-colors duration-150 group-hover:bg-cream/10 xl:pr-7">
               <User className="size-7" strokeWidth={profileActive ? 2.4 : 1.8} fill={profileActive ? "currentColor" : "none"} />
               <span className={cn("hidden text-xl xl:inline", profileActive ? "font-bold" : "font-medium")}>
@@ -163,7 +163,7 @@ export function LeftNav() {
 
         <Link
           to="/$handle"
-          params={{ handle: me.handle }}
+          params={{ handle: me?.handle }}
           className="mb-3 flex shrink-0 items-center gap-3 rounded-full p-3 transition-colors duration-150 hover:bg-cream/10"
         >
           <UserAvatar user={me} size={40} link={false} />
@@ -292,7 +292,7 @@ function MoreMenu() {
         >
           <Link
             to="/$handle"
-            params={{ handle: me.handle }}
+            params={{ handle: me?.handle }}
             role="menuitem"
             onClick={() => setOpen(false)}
             className="flex items-center gap-4 px-4 py-3.5 text-[15px] font-bold hover:bg-hover"
