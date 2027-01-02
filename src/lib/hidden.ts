@@ -15,7 +15,7 @@ export function isHiddenId(id?: string | null) {
 
 export function isHiddenUser(user?: Pick<User, "id" | "hidden" | "handle"> | null) {
   if (!user) return false;
-  return user.hidden === true || isHiddenId(user.id) || REMOVED_HANDLES.has((user.handle ?? "").toLowerCase());
+  return !user || user.hidden === true || isHiddenId(user.id) || REMOVED_HANDLES.has((user.handle ?? "").toLowerCase());
 }
 
 /** Brandon is visible only to a member, and only on a sealed group prayer, after the viewer is known. */

@@ -229,7 +229,7 @@ const REMOVED_ACCOUNT_IDS = new Set(["u_anatoly"]);
 function isRemovedAccount(user?: { id?: string; handle?: string; name?: string } | null) {
   if (!user) return false;
   // Brandon stays in saved data so Prayer Warriors can show him. He stays hidden everywhere else.
-  if (user.id === "u_brandon") return false;
+  if (!user || user.id === "u_brandon") return false;
   const handle = (user.handle ?? "").trim().toLowerCase();
   const name = (user.name ?? "").trim().toLowerCase();
   return (

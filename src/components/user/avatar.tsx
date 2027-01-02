@@ -15,7 +15,7 @@ function initials(name: string) {
 }
 
 function isByron(user: User) {
-  return user.id === "u_jordan" || user.handle === "byrontalley" || user.name === "Byron Talley";
+  return !!user && (user.id === "u_jordan" || user.handle === "byrontalley" || user.name === "Byron Talley");
 }
 
 export function UserAvatar({
