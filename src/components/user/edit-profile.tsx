@@ -28,7 +28,7 @@ export function EditProfileDialog({ user, onClose }: { user: User; onClose: () =
       return;
     }
     update({
-      name: name.trim() || user?.name,
+      name: name?.trim() || user?.name,
       bio,
       location,
       photoUrl: nextPhoto,
@@ -41,7 +41,7 @@ export function EditProfileDialog({ user, onClose }: { user: User; onClose: () =
 
   const preview: User = {
     ...user,
-    name: name.trim() || user?.name,
+    name: name?.trim() || user?.name,
     photoUrl,
   };
 

@@ -45,7 +45,7 @@ export function SearchField({
   const open = suggestions && focused && query.length > 0;
 
   function go(next = q) {
-    const value = next.trim();
+    const value = next?.trim();
     if (!value) return;
     setFocused(false);
     void navigate({ to: "/explore", search: { q: value } });
@@ -80,7 +80,7 @@ export function SearchField({
       {open ? (
         <div className="absolute inset-x-0 top-12 z-20 max-h-96 overflow-y-auto rounded-xl bg-surface py-2 text-fg shadow-[0_0_0_1px_var(--color-border)] shadow-float">
           {results.users.length === 0 && results.prayers.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-muted">No results for “{q.trim()}”</p>
+            <p className="px-4 py-6 text-sm text-muted">No results for “{q?.trim()}”</p>
           ) : (
             <>
               {results.users.length > 0 ? (
@@ -128,7 +128,7 @@ export function SearchField({
             onClick={() => go()}
             className="w-full px-4 py-3 text-left text-sm text-primary hover:bg-hover"
           >
-            Search for “{q.trim()}”
+            Search for “{q?.trim()}”
           </button>
         </div>
       ) : null}

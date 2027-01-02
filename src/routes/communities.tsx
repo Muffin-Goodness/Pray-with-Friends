@@ -659,7 +659,7 @@ function GroupTile({
   const photo = usePrayerStore((s) => s.groupProfiles?.[community.id]?.image) || PHOTOS[community.id];
   const edited = usePrayerStore((s) => s.groupProfiles?.[community.id]?.name);
   const letter = edited?.trim()
-    ? edited.trim().slice(0, 1).toUpperCase()
+    ? edited?.trim().slice(0, 1).toUpperCase()
     : (LETTERS[community.id] ?? community.name.slice(0, 1));
   const blue = community.id === "c_life" || community.id === "c_night" || community.id === "church";
   const users = usePrayerStore((s) => s.users);

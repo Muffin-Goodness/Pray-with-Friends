@@ -4,7 +4,7 @@ import { isHiddenId, isHiddenUser } from "./hidden";
 import { sharesPrayerGroup } from "./social";
 
 export function searchQuery(raw: string) {
-  return raw.trim().replace(/^#/, "").toLowerCase();
+  return raw?.trim().replace(/^#/, "").toLowerCase();
 }
 
 export function matchPeople(users: User[], query: string) {
@@ -62,7 +62,7 @@ export function answeredGroupPrayers(
 ) {
   if (!Array.isArray(prayers)) return [];
   const hidden = new Set(reported ?? []);
-  const needle = query.trim().toLowerCase();
+  const needle = query?.trim().toLowerCase();
   return prayers
     .filter((p) => {
       if (!p?.answered || p.replyToId || p.liftOfId || hidden.has(p.id) || isHiddenId(p.authorId)) return false;

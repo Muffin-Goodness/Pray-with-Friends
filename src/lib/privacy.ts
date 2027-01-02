@@ -1,7 +1,7 @@
 import type { User, Visibility } from "./types";
 
 export function firstName(name: string) {
-  return name.trim().split(/\s+/)[0] || name;
+  return name?.trim().split(/\s+/)[0] || name;
 }
 
 /** Public cards and alerts use the full name when that person has asked for it. */

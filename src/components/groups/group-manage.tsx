@@ -59,16 +59,16 @@ export function EditGroupScreen({
   const [name, setName] = useState(title);
   const [draftImage, setDraftImage] = useState<string | undefined>(image);
   const [file, setFile] = useState<File | null>(null);
-  const unchanged = name.trim() === title.trim();
-  const previewName = unchanged ? cardLabel(community.id, community.name, savedName) : name.trim() || title;
+  const unchanged = name?.trim() === title?.trim();
+  const previewName = unchanged ? cardLabel(community.id, community.name, savedName) : name?.trim() || title;
   const previewLetter = unchanged
     ? savedName?.trim()
-      ? savedName.trim().slice(0, 1).toUpperCase()
+      ? savedName?.trim().slice(0, 1).toUpperCase()
       : (DEFAULT_LETTERS[community.id] ?? previewName.slice(0, 1).toUpperCase())
-    : name.trim().slice(0, 1).toUpperCase() || "G";
+    : name?.trim().slice(0, 1).toUpperCase() || "G";
 
   function save() {
-    const next = name.trim();
+    const next = name?.trim();
     if (!next) {
       toast("Add a group name");
       return;
@@ -260,7 +260,7 @@ export function AddPeopleScreen({
   const [query, setQuery] = useState("");
   const [added, setAdded] = useState<string[]>([]);
   const people = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query?.trim().toLowerCase();
     return users
       .filter((u) => !isHiddenId(u.id) && !memberIds.includes(u.id) && !added.includes(u.id))
       .filter((u) => !q || u.name.toLowerCase().includes(q) || u.handle.toLowerCase().includes(q))
@@ -399,7 +399,7 @@ function GroupPreview({
 }
 
 export function cardLabel(id: string, fallback: string, edited?: string) {
-  if (edited?.trim()) return edited.trim();
+  if (edited?.trim()) return edited?.trim();
   if (id === "c_mens") return "Men’s";
   if (id === "c_life") return "Life";
   if (id === "c_family") return "Family";

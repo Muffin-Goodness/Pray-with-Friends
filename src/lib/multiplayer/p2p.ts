@@ -84,7 +84,7 @@ const SIGNAL_RETRY_DELAYS_MS = [250, 750];
 export function defaultIceServers(): RTCIceServer[] {
   const urls = (import.meta.env.VITE_STUN_URLS as string | undefined)
     ?.split(",")
-    .map((u) => u.trim())
+    .map((u) => u?.trim())
     .filter(Boolean);
   // Two independent providers: ICE queries all of them in parallel during
   // gathering, so either one being unreachable costs nothing.

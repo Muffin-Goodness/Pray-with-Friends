@@ -230,8 +230,8 @@ function isRemovedAccount(user?: { id?: string; handle?: string; name?: string }
   if (!user) return false;
   // Brandon stays in saved data so Prayer Warriors can show him. He stays hidden everywhere else.
   if (!user || user?.id === "u_brandon") return false;
-  const handle = (user?.handle ?? "").trim().toLowerCase();
-  const name = (user?.name ?? "").trim().toLowerCase();
+  const handle = (user?.handle ?? "")?.trim().toLowerCase();
+  const name = (user?.name ?? "")?.trim().toLowerCase();
   return (
     REMOVED_ACCOUNT_IDS.has(user?.id ?? "") ||
     handle === "brandonbiggs" ||
@@ -262,7 +262,7 @@ function resolveWarriorGroupId(communities: { id: string; name?: string }[]): st
   if (communities.some((c) => c.id === PRAYER_WARRIORS_ID)) return PRAYER_WARRIORS_ID;
   if (communities.some((c) => c.id === PRAYER_WARRIORS_ALT_ID)) return PRAYER_WARRIORS_ALT_ID;
   const conflict = communities.some(
-    (c) => !isSealedGroup(c.id) && (c.name ?? "").trim().toLowerCase() === "prayer warriors",
+    (c) => !isSealedGroup(c.id) && (c.name ?? "")?.trim().toLowerCase() === "prayer warriors",
   );
   return conflict ? PRAYER_WARRIORS_ALT_ID : PRAYER_WARRIORS_ID;
 }
@@ -555,7 +555,7 @@ export const usePrayerStore = create<PrayerStore>()(
       },
 
       compose: (payload) => {
-        const text = payload.text.trim();
+        const text = payload.text?.trim();
         if (!text || text.length > 280) return null;
         const state = get();
         if (payload.replyToId) {
@@ -893,7 +893,7 @@ export const usePrayerStore = create<PrayerStore>()(
         const me = get().currentUserId;
         const community = {
           id,
-          name: name.trim() || "New group",
+          name: name?.trim() || "New group",
           slug: id,
           description: labels[kind] ?? "Group",
           hue: 200,
@@ -1069,7 +1069,7 @@ export const usePrayerStore = create<PrayerStore>()(
       },
       addPrayerUpdate: (prayerId, text, marksAnswered) => {
         const state = get();
-        const trimmed = text.trim();
+        const trimmed = text?.trim();
         const target = state.prayers.find((p) => p.id === prayerId);
         if (!target || target.authorId !== state.currentUserId || !trimmed) return;
         const update = {
@@ -1126,7 +1126,7 @@ export const usePrayerStore = create<PrayerStore>()(
       editPrayer: (prayerId, patch) => {
         const state = get();
         const target = state.prayers.find((p) => p.id === prayerId);
-        const text = patch.text.trim();
+        const text = patch.text?.trim();
         if (!target || target.authorId !== state.currentUserId || !text) return;
         const now = new Date().toISOString();
         const prior = target.editHistory?.length

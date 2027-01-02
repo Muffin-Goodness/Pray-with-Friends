@@ -118,7 +118,7 @@ function UpdateComposer({
 }) {
   const [text, setText] = useState("");
   const [answered, setAnswered] = useState(false);
-  const disabled = text.trim().length === 0;
+  const disabled = text?.trim().length === 0;
   return (
     <form
       className="mt-2 rounded-2xl border border-[#D9A92A] bg-[#FAFAF8] p-3"

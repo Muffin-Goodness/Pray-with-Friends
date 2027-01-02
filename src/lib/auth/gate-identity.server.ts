@@ -107,7 +107,7 @@ export async function verifyGateIdentityToken(
       requiredClaims: ["sub", "iat", "exp"],
       maxTokenAge: "10 minutes",
     });
-    const sub = typeof payload.sub === "string" ? payload.sub.trim() : "";
+    const sub = typeof payload.sub === "string" ? payload.sub?.trim() : "";
     if (!sub) return null;
     return {
       sub,

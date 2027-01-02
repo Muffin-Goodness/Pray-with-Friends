@@ -150,7 +150,7 @@ export function InlineComments({
   }, [active, canWrite, prayerId]);
 
   function post() {
-    const body = text.trim();
+    const body = text?.trim();
     if (!body || !canWrite) return;
     const id = compose({
       text: body,
@@ -207,7 +207,7 @@ export function InlineComments({
           />
           <button
             type="submit"
-            disabled={!text.trim()}
+            disabled={!text?.trim()}
             className="h-11 shrink-0 rounded-full bg-primary px-4 text-sm font-bold text-primary-fg disabled:opacity-40"
           >
             Post

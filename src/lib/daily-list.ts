@@ -46,7 +46,7 @@ export function seedDailySaves(
 }
 
 function isRoomPrayer(prayer: Prayer | undefined, reported: Set<string>): prayer is Prayer {
-  return Boolean(prayer && !prayer.replyToId && !prayer.liftOfId && prayer.text.trim() && !reported.has(prayer.id));
+  return Boolean(prayer && !prayer.replyToId && !prayer.liftOfId && prayer.text?.trim() && !reported.has(prayer.id));
 }
 
 /** Prayers due in the room today: starred, prayed, or written, minus ones removed. */
@@ -89,7 +89,7 @@ export function isOnDailyList(
   reportedIds: readonly string[] = [],
   now = new Date(),
 ): boolean {
-  if (!prayer || prayer.replyToId || prayer.liftOfId || !prayer.text.trim()) return false;
+  if (!prayer || prayer.replyToId || prayer.liftOfId || !prayer.text?.trim()) return false;
   if (hiddenIds.includes(prayer.id) || reportedIds.includes(prayer.id)) return false;
   const save = saves.find((s) => s.prayerId === prayer.id);
   if (save) return isCadenceDue(save.cadence, save.anchor, now);

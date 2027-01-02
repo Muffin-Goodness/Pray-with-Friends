@@ -162,7 +162,7 @@ function readCookie(request: Request, name: string): string | null {
   const header = request.headers.get("cookie");
   if (!header) return null;
   for (const part of header.split(";")) {
-    const trimmed = part.trim();
+    const trimmed = part?.trim();
     if (!trimmed) continue;
     const eq = trimmed.indexOf("=");
     if (eq <= 0) continue;

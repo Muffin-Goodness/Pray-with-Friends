@@ -196,7 +196,7 @@ function removeRequestCookie(headers: Headers, name: string): void {
   if (!cookieHeader) return;
   const kept = cookieHeader
     .split(";")
-    .map((pair) => pair.trim())
+    .map((pair) => pair?.trim())
     .filter((pair) => pair && !pair.startsWith(`${name}=`));
   if (kept.length > 0) {
     headers.set("cookie", kept.join("; "));

@@ -197,7 +197,7 @@ function reminderCopy() {
     state.reportedPrayerIds,
   ).filter((prayer) => !isHiddenId(prayer.authorId));
   const count = queue.length;
-  const first = queue[0]?.text.replace(/\s+/g, " ").trim();
+  const first = queue[0]?.text.replace(/\s+/g, " ")?.trim();
   const snippet = first ? (first.length > 80 ? `${first.slice(0, 77)}…` : first) : "";
   const body = snippet
     ? `You have ${count} daily prayers waiting, including ${snippet}.`

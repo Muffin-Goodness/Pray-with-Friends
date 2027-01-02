@@ -553,7 +553,7 @@ function ReportDialog({ prayerId, onClose }: { prayerId: string; onClose: () => 
           <button
             type="button"
             onClick={() => {
-              reportPrayer(prayerId, reason, note.trim() || undefined);
+              reportPrayer(prayerId, reason, note?.trim() || undefined);
               toast("Thanks — this prayer was removed pending review.");
               onClose();
             }}
@@ -569,7 +569,7 @@ function ReportDialog({ prayerId, onClose }: { prayerId: string; onClose: () => 
 
 async function sharePrayer(prayer: Prayer, includeText: boolean) {
   const url = `${window.location.origin}/prayer/${prayer.id}`;
-  const excerpt = prayer.text.replace(/\s+/g, " ").trim().slice(0, 180);
+  const excerpt = prayer.text.replace(/\s+/g, " ")?.trim().slice(0, 180);
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({ title: "Pray with Friends", text: excerpt, url });

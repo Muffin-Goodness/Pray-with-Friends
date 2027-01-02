@@ -87,7 +87,7 @@ export function Composer({
   const limit = editing ? Math.max(2000, editing.text.length) : MAX;
   const remaining = limit - text.length;
   const needsGroup = visibility === "group" && !groupId && !communityId;
-  const disabled = text.trim().length === 0 || remaining < 0 || needsGroup;
+  const disabled = text?.trim().length === 0 || remaining < 0 || needsGroup;
   const viewerGroupIds = communities
     .filter((c) => c.id !== "church" && isGroupMember(c.id, me?.id ?? "") && viewerCanListGroup(c.id, me?.id ?? ""))
     .map((c) => c.id);
@@ -184,7 +184,7 @@ export function Composer({
     function onPointerDown(event: PointerEvent) {
       const root = rootRef.current;
       if (!root || root.contains(event.target as Node)) return;
-      if (text.trim().length > 0) return;
+      if (text?.trim().length > 0) return;
       setPickingGroups(false);
       setAudienceOpen(false);
       setExpanded(false);
@@ -209,8 +209,8 @@ export function Composer({
       return;
     }
     const scripture: Scripture | undefined =
-      showScripture && ref.trim() && verse.trim()
-        ? { ref: ref.trim(), text: verse.trim() }
+      showScripture && ref?.trim() && verse?.trim()
+        ? { ref: ref?.trim(), text: verse?.trim() }
         : undefined;
     const id = compose({
       text,

@@ -11,7 +11,7 @@ export async function renderPrayerShareImage(card: PrayerShareCard): Promise<Blo
   const measure = document.createElement("canvas").getContext("2d");
   if (!measure) throw new Error("Canvas is not available");
   measure.font = "500 46px Georgia, 'Times New Roman', serif";
-  const quote = `“${card.text.replace(/\s+/g, " ").trim()}”`;
+  const quote = `“${card.text.replace(/\s+/g, " ")?.trim()}”`;
   const lines = wrapLines(measure, quote, WIDTH - PAD * 2, 14);
   const height = PAD + 150 + lines.length * 66 + 280;
   const canvas = document.createElement("canvas");

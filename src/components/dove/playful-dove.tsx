@@ -14,7 +14,7 @@ const OPEN: Record<OpenDoveMood, string> = {
 type Pose = "breathe" | "hop" | "flap";
 
 function greetings(name: string) {
-  const who = name.trim() || "friend";
+  const who = name?.trim() || "friend";
   return [`Hello, ${who}!`, "Peace be with you"];
 }
 
