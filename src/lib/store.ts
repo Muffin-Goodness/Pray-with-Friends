@@ -1900,10 +1900,10 @@ export function markScopeWhenReady(scope: string) {
   return unsub;
 }
 
-export function useCurrentUser(): User {
+export function useCurrentUser(): User | null {
   return usePrayerStore((s) => {
-    const user = s.users.find((u) => u.id === s.currentUserId);
-    return user ?? s.users[0]!;
+    if (!s.currentUserId) return null;
+    return s.users.find((u) => u.id === s.currentUserId) ?? null;
   });
 }
 
