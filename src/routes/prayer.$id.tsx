@@ -96,7 +96,7 @@ function PrayerDetailBody({
   const myGroups = groups.filter((id) => isGroupMember(id, me));
   const publicOn = prayerIncludesPublic(target);
   const showSwitcher = myGroups.length > 1;
-  const [thread, setThread] = useState(publicSearch && publicOn ? "public" : (myGroups[0] ?? "public"));
+  const [thread, setThread] = useState(publicSearch && publicOn ? "public" : (myGroups?.[0] ?? "public"));
   useEffect(() => {
     if (thread === "public" || isGroupMember(thread, me)) return;
     const next = prayerGroupIds(target).find((id) => isGroupMember(id, me));

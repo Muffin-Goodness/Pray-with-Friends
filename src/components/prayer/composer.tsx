@@ -564,7 +564,7 @@ function AudiencePicker({
   }, [open, menuRef, setOpen]);
 
   const group = communities.find((c) => c.id === groupId);
-  const church = churches.find((item) => item.id === churchId) ?? churches[0];
+  const church = churches.find((item) => item.id === churchId) ?? churches?.[0];
   const label =
     visibility === "church"
       ? (church?.name ?? "Church")

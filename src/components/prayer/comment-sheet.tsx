@@ -294,7 +294,7 @@ function initialThread(prayer: Prayer | undefined, meId: string, replyGroupId?: 
   if (replyGroupId && isGroupMember(replyGroupId, meId)) return replyGroupId;
   if (!prayer || prayer.visibility === "public") return "public";
   const mine = prayerGroupIds(prayer).filter((id) => isGroupMember(id, meId));
-  return mine[0] ?? "public";
+  return mine?.[0] ?? "public";
 }
 
 function inThread(

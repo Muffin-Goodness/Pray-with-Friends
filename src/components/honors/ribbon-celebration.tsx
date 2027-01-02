@@ -84,7 +84,7 @@ export function RibbonCelebration() {
               tier === "purple" && "ring-2 ring-[#F6CC46]",
             )}
           >
-            {tier === "purple" ? "Royal" : tier === "gold" ? "Gold" : tier[0].toUpperCase() + tier.slice(1)}
+            {tier === "purple" ? "Royal" : tier === "gold" ? "Gold" : tier ? tier[0].toUpperCase() + tier.slice(1) : ""}
           </div>
           <p className="mt-5 font-serif text-2xl font-semibold text-cream">
             Well done, good and faithful servant — keep praying!

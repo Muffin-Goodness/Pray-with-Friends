@@ -150,7 +150,7 @@ function placeCard(rects: Box[], cardW: number, cardH: number, vw: number, vh: n
   const sorted = [...rects].sort((a, b) => a.top - b.top);
   const overlaps = (top: number) => rects.some((r) => top < r.bottom + 4 && top + cardH > r.top - 4);
   const candidates: { top: number; room: number }[] = [];
-  const first = sorted[0]!;
+  const first = sorted?.[0];
   const aboveTop = first.top - gap - cardH;
   if (aboveTop >= MARGIN) candidates.push({ top: aboveTop, room: first.top - MARGIN });
   const last = sorted[sorted.length - 1]!;
@@ -164,7 +164,7 @@ function placeCard(rects: Box[], cardW: number, cardH: number, vw: number, vh: n
   const fit = candidates.filter((c) => !overlaps(c.top));
   if (!fit.length) return centered();
   fit.sort((a, b) => b.room - a.room);
-  const top = fit[0]!.top;
+  const top = fit?.[0]?.top ?? 0;
   let left = first.left + first.width / 2 - width / 2;
   left = Math.min(Math.max(left, MARGIN), vw - width - MARGIN);
   if (top < MARGIN || top + cardH > vh - MARGIN) return centered();
